@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verifikasi Email — BookTix</title>
+    <title>Verify Email — Sajilo Ticketing Sewa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg:      #fafaf9;
+            --bg:      #f7faff;
             --surface: #ffffff;
-            --border:  #e8e5e0;
-            --text:    #1a1814;
-            --text-2:  #4a4540;
-            --text-3:  #9a9490;
-            --accent:  #6366f1;
-            --accent-dark: #4f46e5;
-            --accent-soft: rgba(99,102,241,0.08);
+            --border:  #e2e8f0;
+            --text:    #0f172a;
+            --text-2:  #475569;
+            --text-3:  #94a3b8;
+            --accent:  #2563eb;
+            --accent-dark: #1d4ed8;
+            --accent-soft: rgba(37,99,235,0.08);
         }
 
         body {
@@ -36,7 +36,7 @@
             position: fixed;
             top: -200px; right: -200px;
             width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -66,14 +66,14 @@
 
         .brand-mark {
             width: 36px; height: 36px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            background: #2563eb;
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-size: 18px;
         }
 
         .brand-name {
-            font-family: 'Fraunces', serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 20px; font-weight: 700;
             color: var(--text);
         }
@@ -84,7 +84,7 @@
         .email-icon {
             width: 72px; height: 72px;
             background: var(--accent-soft);
-            border: 2px solid rgba(99,102,241,0.15);
+            border: 2px solid rgba(37,99,235,0.15);
             border-radius: 20px;
             display: flex; align-items: center; justify-content: center;
             font-size: 34px;
@@ -92,7 +92,7 @@
         }
 
         .heading {
-            font-family: 'Fraunces', serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 24px; font-weight: 700;
             color: var(--text);
             letter-spacing: -0.5px;
@@ -169,7 +169,7 @@
             font-family: 'DM Sans', sans-serif;
             cursor: pointer;
             transition: all 0.2s;
-            box-shadow: 0 3px 12px rgba(99,102,241,0.3);
+            box-shadow: 0 3px 12px rgba(37,99,235,0.3);
             display: flex; align-items: center; justify-content: center; gap: 8px;
             text-decoration: none;
             margin-bottom: 10px;
@@ -178,7 +178,7 @@
         .btn-primary:hover {
             background: var(--accent-dark);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.4);
         }
 
         .btn-secondary {
@@ -221,25 +221,25 @@
     <!-- Brand -->
     <a href="{{ url('/') }}" class="brand">
         <div class="brand-mark">🎟️</div>
-        <div class="brand-name">Book<span>Tix</span></div>
+        <div class="brand-name">Sajilo<span>Ticketing</span></div>
     </a>
 
     <!-- Icon -->
     <div class="email-icon">📧</div>
 
-    <div class="heading">Cek email kamu!</div>
+    <div class="heading">Check your email!</div>
     <div class="description">
-        Kami telah mengirim link verifikasi ke <strong>{{ auth()->user()->email }}</strong>.
-        Klik link tersebut untuk mengaktifkan akun kamu.
+        We sent a verification link to <strong>{{ auth()->user()->email }}</strong>.
+        Click the link to activate your account.
     </div>
 
-    <!-- Success: resend berhasil -->
+    <!-- Success: link resent -->
     @if(session('status') == 'verification-link-sent')
     <div class="alert-success">
         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="flex-shrink:0;">
             <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
-        Link verifikasi baru telah dikirim ke email kamu!
+        A new verification link has been sent to your email.
     </div>
     @endif
 
@@ -247,15 +247,15 @@
     <div class="steps">
         <div class="step">
             <div class="step-num">1</div>
-            <div class="step-text">Buka email di <strong>{{ auth()->user()->email }}</strong></div>
+            <div class="step-text">Open the inbox of <strong>{{ auth()->user()->email }}</strong></div>
         </div>
         <div class="step">
             <div class="step-num">2</div>
-            <div class="step-text">Cari email dari <strong>BookTix</strong> dengan subjek "Verify Email Address"</div>
+            <div class="step-text">Find the email from <strong>Sajilo Ticketing Sewa</strong> with the subject "Verify Email Address"</div>
         </div>
         <div class="step">
             <div class="step-num">3</div>
-            <div class="step-text">Klik tombol <strong>"Verify Email Address"</strong> di dalam email</div>
+            <div class="step-text">Click the <strong>"Verify Email Address"</strong> button in the email</div>
         </div>
     </div>
 
@@ -267,7 +267,7 @@
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
             </svg>
-            Kirim Ulang Email Verifikasi
+            Resend Verification Email
         </button>
     </form>
 
@@ -280,12 +280,12 @@
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
             </svg>
-            Keluar & Gunakan Akun Lain
+            Log Out & Use Another Account
         </button>
     </form>
 
     <div class="spam-note">
-        Tidak menerima email? Cek folder <strong>Spam</strong> atau klik "Kirim Ulang" di atas.
+        No email? Check your <strong>Spam</strong> folder or resend it above.
     </div>
 
 </div>

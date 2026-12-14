@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'My Orders — BookTix')
+@section('title', 'My Orders')
 
 @section('content')
 
@@ -8,7 +8,7 @@
     .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 60px; }
 
     .page-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 28px; font-weight: 700;
         color: var(--text); letter-spacing: -0.5px;
         margin-bottom: 6px;
@@ -30,7 +30,7 @@
 
     .order-card:hover {
         border-color: var(--accent);
-        box-shadow: 0 4px 20px rgba(99,102,241,0.08);
+        box-shadow: 0 4px 20px rgba(37,99,235,0.08);
         transform: translateY(-1px);
     }
 
@@ -45,7 +45,7 @@
     }
 
     .order-id {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 15px; font-weight: 700;
         color: var(--accent);
     }
@@ -90,7 +90,7 @@
     }
 
     .total-amount {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 20px; font-weight: 700;
         color: var(--text);
     }
@@ -118,7 +118,7 @@
 
     .empty-icon  { font-size: 52px; margin-bottom: 16px; }
     .empty-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 20px; font-weight: 600;
         color: var(--text); margin-bottom: 8px;
     }
@@ -133,25 +133,26 @@
     }
 
     .btn-primary:hover { background: var(--accent-dark); }
+
+    .status-badge.refund_requested { background: #eff6ff; color: #2563eb; }
+    .status-badge.refunded         { background: #f5f3ff; color: #7c3aed; }
+    [data-theme="dark"] .status-badge.refund_requested { background: #172554; color: #93c5fd; }
+    [data-theme="dark"] .status-badge.refunded         { background: #2e1065; color: #c4b5fd; }
 </style>
 
 <div class="container">
     <div class="page-title">My Orders</div>
-    <div class="page-sub">Riwayat pembelian tiket kamu</div>
+    <div class="page-sub">Your booking history, tickets and refunds</div>
 
     @forelse($orders as $order)
     <a href="{{ route('orders.show', $order) }}" class="order-card">
         <div class="order-header">
             <div>
-                <div class="order-id">#{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</div>
+                <div class="order-id">{{ $order->order_code }}</div>
                 <div class="order-date">{{ $order->created_at->format('d M Y, H:i') }}</div>
             </div>
             <span class="status-badge {{ $order->status }}">
-                @if($order->status === 'pending') ⏳
-                @elseif($order->status === 'paid') ✅
-                @else ❌
-                @endif
-                {{ ucfirst($order->status) }}
+                {{ $order->statusIcon() }} {{ $order->statusLabel() }}
             </span>
         </div>
 
@@ -159,7 +160,7 @@
             <div class="order-items">
                 @foreach($order->items->take(2) as $item)
                 <div class="order-item-line">
-                    🎟️ <strong>{{ $item->quantity }}x</strong> {{ $item->event->title ?? 'Event deleted' }}
+                    🎟️ <strong>{{ $item->quantity }}×</strong> {{ $item->ticketType->name ?? 'Ticket' }} — {{ $item->event->title ?? 'Event removed' }}
                 </div>
                 @endforeach
                 @if($order->items->count() > 2)
@@ -169,7 +170,7 @@
                 @endif
 
                 <div class="view-btn">
-                    Lihat Detail
+                    View details
                     <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path d="M5 12h14M12 5l7 7-7 7"/>
                     </svg>
@@ -177,20 +178,16 @@
             </div>
 
             <div class="order-total">
-                @if($order->total_price == 0)
-                    <div class="total-amount" style="color:#059669;">FREE</div>
-                @else
-                    <div class="total-amount">Rp {{ number_format($order->total_price, 0, ',', '.') }}</div>
-                @endif
-                <div class="total-label">{{ $order->tickets->count() }} tiket</div>
+                <div class="total-amount" @if($order->total_price == 0) style="color:#059669;" @endif>{{ money($order->total_price) }}</div>
+                <div class="total-label">{{ $order->items->sum('quantity') }} ticket(s)</div>
             </div>
         </div>
     </a>
     @empty
     <div class="empty-state">
         <div class="empty-icon">🎟️</div>
-        <div class="empty-title">Belum ada order</div>
-        <div class="empty-desc">Kamu belum pernah memesan tiket. Yuk cari event yang menarik!</div>
+        <div class="empty-title">No orders yet</div>
+        <div class="empty-desc">You have not booked any tickets yet. Find an event you like and book in a minute.</div>
         <a href="{{ route('events.index') }}" class="btn-primary">
             Browse Events
         </a>

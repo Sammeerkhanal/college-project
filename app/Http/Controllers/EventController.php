@@ -3,39 +3,35 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
-use App\Models\Order;
-use App\Models\OrderItem;
+use App\Models\Ticket;
+use App\Models\TicketType;
+use App\Services\OrderService;
+use DomainException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class EventController extends Controller
 {
-    /**
-     * Homepage — tampil event upcoming
-     */
     public function home()
     {
-        // Di homepage, tampilkan semua event (tidak filter tanggal)
-        // agar event yang sudah diinput admin langsung kelihatan
-        $events = Event::whereNotNull('event_date')
+        $events = Event::where('event_date', '>=', now())
             ->orderBy('event_date', 'asc')
             ->paginate(6);
 
         $totalEvents  = Event::count();
-        $totalTickets = \App\Models\Ticket::count();
+        $totalTickets = Ticket::count();
+        $categoryCounts = Event::where('event_date', '>=', now())
+            ->selectRaw('category, count(*) as total')
+            ->groupBy('category')
+            ->pluck('total', 'category');
 
-        return view('welcome', compact('events', 'totalEvents', 'totalTickets'));
+        return view('welcome', compact('events', 'totalEvents', 'totalTickets', 'categoryCounts'));
     }
 
-    /**
-     * Events listing page — semua event + search + filter status
-     */
     public function index(Request $request)
     {
         $query = Event::query();
 
-        // Search by title or location
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
                 $q->where('title', 'like', '%' . $request->search . '%')
@@ -43,7 +39,10 @@ class EventController extends Controller
             });
         }
 
-        // Filter by availability
+        if ($request->filled('category') && array_key_exists($request->category, config('sajilo.categories'))) {
+            $query->where('category', $request->category);
+        }
+
         if ($request->status === 'available') {
             $query->where('available_quota', '>', 0);
         } elseif ($request->status === 'full') {
@@ -55,52 +54,57 @@ class EventController extends Controller
         return view('events.index', compact('events'));
     }
 
-    /**
-     * Event detail page
-     */
     public function show(Event $event)
     {
+        $event->load('ticketTypes');
+
         return view('events.show', compact('event'));
     }
 
     /**
-     * Process booking — buat Order + OrderItem
+     * Live seat availability, polled by the event page (AJAX).
      */
-    public function book(Request $request)
+    public function availability(Event $event)
     {
-        $request->validate([
-            'event_id' => 'required|exists:events,id',
-            'quantity' => 'required|integer|min:1|max:10',
+        $event->load('ticketTypes');
+
+        return response()->json([
+            'available' => $event->ticketTypes->sum('available_quota'),
+            'quota'     => $event->ticketTypes->sum('quota'),
+            'types'     => $event->ticketTypes->map(fn (TicketType $type) => [
+                'id'        => $type->id,
+                'available' => $type->available_quota,
+                'quota'     => $type->quota,
+            ])->values(),
+        ]);
+    }
+
+    public function book(Request $request, OrderService $orders)
+    {
+        $data = $request->validate([
+            'event_id'       => 'required|exists:events,id',
+            'ticket_type_id' => [
+                'required',
+                Rule::exists('ticket_types', 'id')->where('event_id', $request->input('event_id')),
+            ],
+            'quantity'       => 'required|integer|min:1|max:' . config('sajilo.max_per_order'),
+        ], [
+            'ticket_type_id.required' => 'Please choose a ticket type.',
+            'ticket_type_id.exists'   => 'That ticket type is not available for this event.',
         ]);
 
-        $event = Event::findOrFail($request->event_id);
-
-        // Cek quota
-        if ($event->available_quota < $request->quantity) {
-            return back()->with('error', 'Stok tiket tidak cukup. Tersisa ' . $event->available_quota . ' tiket.');
+        try {
+            $order = $orders->book($request->user(), TicketType::findOrFail($data['ticket_type_id']), (int) $data['quantity']);
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
         }
 
-        $order = null;
+        if ($order->status === 'paid') {
+            return redirect()->route('orders.show', $order)
+                ->with('success', 'Booking confirmed! Your free tickets are ready.');
+        }
 
-        DB::transaction(function () use ($event, $request, &$order) {
-            $event->decrement('available_quota', $request->quantity);
-
-            $order = Order::create([
-                'user_id'     => auth()->id(),
-                'order_code'  => 'BTX-' . strtoupper(Str::random(10)),
-                'total_price' => $event->price * $request->quantity,
-                'status'      => 'pending',
-            ]);
-
-            OrderItem::create([
-                'order_id' => $order->id,
-                'event_id' => $event->id,
-                'quantity' => $request->quantity,
-                'subtotal' => $event->price * $request->quantity,
-            ]);
-        });
-
-        return redirect()->route('orders.show', $order)
-            ->with('success', 'Order berhasil! Silakan selesaikan pembayaran.');
+        return redirect()->route('payment.show', $order)
+            ->with('success', 'Tickets reserved. Complete the payment to confirm your booking.');
     }
 }

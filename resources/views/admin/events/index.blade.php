@@ -14,7 +14,7 @@
     }
 
     .page-header-left h2 {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px;
         font-weight: 700;
         color: #111827;
@@ -31,7 +31,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #6366f1;
+        background: #2563eb;
         color: white;
         padding: 10px 20px;
         border-radius: 10px;
@@ -41,12 +41,12 @@
         border: none;
         cursor: pointer;
         transition: all 0.2s;
-        box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+        box-shadow: 0 2px 8px rgba(37,99,235,0.3);
     }
 
     .btn-primary:hover {
-        background: #4f46e5;
-        box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+        background: #1d4ed8;
+        box-shadow: 0 4px 16px rgba(37,99,235,0.4);
         transform: translateY(-1px);
     }
 
@@ -81,12 +81,12 @@
         font-size: 20px;
     }
 
-    .stat-icon.indigo { background: #eef2ff; }
+    .stat-icon.indigo { background: #eff6ff; }
     .stat-icon.green  { background: #f0fdf4; }
     .stat-icon.amber  { background: #fffbeb; }
 
     .stat-value {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 26px;
         font-weight: 700;
         color: #111827;
@@ -171,7 +171,7 @@
         transition: background 0.12s;
     }
 
-    tbody tr:hover { background: #fafbff; }
+    tbody tr:hover { background: #f8fafc; }
 
     .event-title-cell {
         display: flex;
@@ -234,13 +234,13 @@
     }
 
     .action-btn.edit {
-        background: #eef2ff;
-        color: #6366f1;
+        background: #eff6ff;
+        color: #2563eb;
     }
 
     .action-btn.edit:hover {
-        background: #e0e7ff;
-        color: #4f46e5;
+        background: #dbeafe;
+        color: #1d4ed8;
     }
 
     .action-btn.delete {
@@ -277,7 +277,7 @@
     }
 
     .empty-title {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 16px;
         font-weight: 600;
         color: #374151;
@@ -357,9 +357,10 @@
                     <td>
                         <div class="event-title-cell">
                             <span class="event-name">{{ $event->title }}</span>
-                            @if($event->event_date)
-                                <span class="event-date">{{ \Carbon\Carbon::parse($event->event_date)->format('d M Y, H:i') }}</span>
-                            @endif
+                            <span class="event-date">
+                                {{ category_icon($event->category) }} {{ category_label($event->category) }}
+                                @if($event->event_date) · {{ $event->event_date->format('d M Y, g:i A') }} @endif
+                            </span>
                         </div>
                     </td>
                     <td>
@@ -371,12 +372,13 @@
                         </span>
                     </td>
                     <td>
-                        <span class="price-tag">Rp {{ number_format($event->price, 0, ',', '.') }}</span>
+                        <span class="price-tag">{{ $event->ticket_types_count > 1 ? 'From ' : '' }}{{ money($event->price) }}</span>
+                        <div style="font-size:11.5px;color:#9ca3af;margin-top:3px;">{{ $event->ticket_types_count }} ticket {{ Str::plural('type', $event->ticket_types_count) }}</div>
                     </td>
                     <td>
                         <span class="badge-quota {{ $event->available_quota > 0 ? 'available' : 'full' }}">
                             {{ $event->available_quota > 0 ? '●' : '●' }}
-                            {{ $event->available_quota > 0 ? $event->available_quota . ' left' : 'Full' }}
+                            {{ $event->available_quota > 0 ? number_format($event->available_quota) . ' / ' . number_format($event->quota) . ' left' : 'Sold out' }}
                         </span>
                     </td>
                     <td>
@@ -389,7 +391,7 @@
                                 Edit
                             </a>
                             <form action="{{ route('admin.events.destroy', $event) }}" method="POST" class="inline"
-                                  onsubmit="return confirm('Delete this event?')">
+                                  onsubmit="return confirm('Delete this event? Events that already have bookings cannot be deleted.')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="action-btn delete">

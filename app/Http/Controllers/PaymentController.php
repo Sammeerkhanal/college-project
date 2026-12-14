@@ -3,54 +3,50 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Services\OrderService;
+use DomainException;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
+/**
+ * Simulated checkout. No payment gateway is contacted and no money moves:
+ * choosing a method and confirming marks the order as paid.
+ */
 class PaymentController extends Controller
 {
-    /**
-     * Generate Midtrans Snap Token untuk order
-     */
-    public function snapToken(Order $order)
+    public function show(Order $order)
     {
-        // Hanya pemilik order yang bisa generate token
-        if ($order->user_id !== auth()->id()) {
-            abort(403);
-        }
+        abort_if($order->user_id !== auth()->id(), 403);
 
         if ($order->status !== 'pending') {
-            return response()->json(['error' => 'Order sudah tidak pending.'], 400);
+            return redirect()->route('orders.show', $order);
         }
 
-        // Setup Midtrans
-        \Midtrans\Config::$serverKey    = config('midtrans.server_key');
-        \Midtrans\Config::$isProduction = config('midtrans.is_production');
-        \Midtrans\Config::$isSanitized  = true;
-        \Midtrans\Config::$is3ds        = true;
+        $order->load(['items.event', 'items.ticketType']);
 
-        $params = [
-            'transaction_details' => [
-                'order_id'     => $order->order_code . '-' . time(),
-                'gross_amount' => (int) $order->total_price,
-            ],
-            'customer_details' => [
-                'first_name' => $order->user->name,
-                'email'      => $order->user->email,
-            ],
-            'item_details' => $order->items->map(function ($item) {
-                return [
-                    'id'       => $item->event_id,
-                    'price'    => (int) $item->event->price,
-                    'quantity' => $item->quantity,
-                    'name'     => $item->event->title ?? 'Event Ticket',
-                ];
-            })->toArray(),
-        ];
+        return view('orders.pay', [
+            'order'   => $order,
+            'methods' => config('sajilo.payment_methods'),
+        ]);
+    }
+
+    public function pay(Request $request, Order $order, OrderService $orders)
+    {
+        abort_if($order->user_id !== auth()->id(), 403);
+
+        $data = $request->validate([
+            'payment_method' => ['required', Rule::in(array_keys(config('sajilo.payment_methods')))],
+        ], [
+            'payment_method.required' => 'Please choose a payment method.',
+        ]);
 
         try {
-            $snapToken = \Midtrans\Snap::getSnapToken($params);
-            return response()->json(['snap_token' => $snapToken]);
-        } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+            $orders->markPaid($order, $data['payment_method']);
+        } catch (DomainException $e) {
+            return redirect()->route('orders.show', $order)->with('error', $e->getMessage());
         }
+
+        return redirect()->route('orders.show', $order)
+            ->with('success', 'Payment successful! Your e-tickets are ready.');
     }
 }

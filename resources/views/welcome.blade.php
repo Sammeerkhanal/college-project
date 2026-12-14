@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'BookTix')
+@section('title', 'Sajilo Ticketing Sewa')
 
 @section('content')
 
@@ -24,7 +24,7 @@
         gap: 7px;
         padding: 5px 12px;
         background: var(--accent-soft);
-        border: 1px solid rgba(99,102,241,0.2);
+        border: 1px solid rgba(37,99,235,0.2);
         border-radius: 20px;
         font-size: 12px;
         font-weight: 600;
@@ -34,7 +34,7 @@
     }
 
     .hero-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: clamp(38px, 5vw, 58px);
         font-weight: 700;
         line-height: 1.1;
@@ -73,14 +73,14 @@
         text-decoration: none;
         border: none; cursor: pointer;
         transition: all 0.2s;
-        box-shadow: 0 2px 10px rgba(99,102,241,0.35);
+        box-shadow: 0 2px 10px rgba(37,99,235,0.35);
         font-family: 'DM Sans', sans-serif;
     }
 
     .btn-primary:hover {
         background: var(--accent-dark);
         transform: translateY(-1px);
-        box-shadow: 0 4px 20px rgba(99,102,241,0.45);
+        box-shadow: 0 4px 20px rgba(37,99,235,0.45);
     }
 
     .btn-outline {
@@ -112,7 +112,7 @@
     }
 
     .hero-stat-value {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 28px;
         font-weight: 700;
         color: var(--text);
@@ -173,7 +173,7 @@
     .ticket-meta { font-size: 12px; color: var(--text-3); margin-top: 3px; }
 
     .ticket-price {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 16px;
         font-weight: 700;
         color: var(--accent);
@@ -201,7 +201,7 @@
 
     .search-bar:focus-within {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
     }
 
     .search-icon { color: var(--text-3); flex-shrink: 0; }
@@ -249,7 +249,7 @@
     }
 
     .section-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 28px;
         font-weight: 700;
         color: var(--text);
@@ -311,15 +311,15 @@
     }
 
     /* Different gradients for variety */
-    .event-card:nth-child(4n+1) .event-thumb { background: linear-gradient(135deg, #eef2ff, #ddd6fe); }
-    .event-card:nth-child(4n+2) .event-thumb { background: linear-gradient(135deg, #ecfdf5, #a7f3d0); }
-    .event-card:nth-child(4n+3) .event-thumb { background: linear-gradient(135deg, #fff7ed, #fed7aa); }
-    .event-card:nth-child(4n+0) .event-thumb { background: linear-gradient(135deg, #fdf2f8, #f9a8d4); }
+    .event-card:nth-child(4n+1) .event-thumb { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+    .event-card:nth-child(4n+2) .event-thumb { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+    .event-card:nth-child(4n+3) .event-thumb { background: linear-gradient(135deg, #eef2ff, #c7d7fe); }
+    .event-card:nth-child(4n+0) .event-thumb { background: linear-gradient(135deg, #f0f9ff, #cfe3fb); }
 
-    [data-theme="dark"] .event-card:nth-child(4n+1) .event-thumb { background: linear-gradient(135deg, #1e1b4b, #2e1065); }
-    [data-theme="dark"] .event-card:nth-child(4n+2) .event-thumb { background: linear-gradient(135deg, #052e16, #064e3b); }
-    [data-theme="dark"] .event-card:nth-child(4n+3) .event-thumb { background: linear-gradient(135deg, #431407, #7c2d12); }
-    [data-theme="dark"] .event-card:nth-child(4n+0) .event-thumb { background: linear-gradient(135deg, #4a044e, #831843); }
+    [data-theme="dark"] .event-card:nth-child(4n+1) .event-thumb { background: linear-gradient(135deg, #172554, #1e3a8a); }
+    [data-theme="dark"] .event-card:nth-child(4n+2) .event-thumb { background: linear-gradient(135deg, #0c2a43, #0c4a6e); }
+    [data-theme="dark"] .event-card:nth-child(4n+3) .event-thumb { background: linear-gradient(135deg, #1a2350, #23327a); }
+    [data-theme="dark"] .event-card:nth-child(4n+0) .event-thumb { background: linear-gradient(135deg, #0f2238, #1e3a5f); }
 
     .event-quota-badge {
         position: absolute;
@@ -370,7 +370,7 @@
     }
 
     .event-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 17px;
         font-weight: 600;
         color: var(--text);
@@ -401,7 +401,7 @@
     }
 
     .event-price {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 18px;
         font-weight: 700;
         color: var(--text);
@@ -451,7 +451,7 @@
 
     .empty-icon { font-size: 48px; margin-bottom: 16px; }
     .empty-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px;
         font-weight: 600;
         color: var(--text);
@@ -477,12 +477,12 @@
         top: 50%; left: 50%;
         transform: translate(-50%, -50%);
         width: 600px; height: 300px;
-        background: radial-gradient(ellipse, rgba(99,102,241,0.07) 0%, transparent 70%);
+        background: radial-gradient(ellipse, rgba(37,99,235,0.07) 0%, transparent 70%);
         pointer-events: none;
     }
 
     .cta-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 36px;
         font-weight: 700;
         color: var(--text);
@@ -511,13 +511,33 @@
         .hero-stats { gap: 20px; }
         .search-bar { flex-wrap: wrap; }
     }
+
+    /* ── CATEGORY CHIPS ── */
+    .cat-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cat-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 9px 16px; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--text-2); font-size: 14px; font-weight: 500;
+        text-decoration: none; transition: all 0.15s;
+    }
+    .cat-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cat-chip .cat-count { font-size: 12px; opacity: 0.7; }
+    .event-cat {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 11px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase;
+        color: var(--accent); margin-bottom: 6px;
+    }
+    .cat-section { max-width: 1200px; margin: 0 auto; padding: 8px 24px 28px; }
+    .cat-heading { font-size: 13px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; }
 </style>
 
 <!-- HERO -->
 <section class="hero">
     <div class="hero-content">
         <div class="hero-badge">
-            🎉 Discover Amazing Events
+            🎉 Sajilo Ticketing Sewa
         </div>
 
         <h1 class="hero-title">
@@ -527,7 +547,7 @@
         </h1>
 
         <p class="hero-desc">
-            Find and book tickets for the best events around you — concerts, workshops, conferences, and more. All in one place.
+            Skip the queue. Book tickets for exhibitions, concerts, festivals, movies, kids' shows, parties and sports across Nepal — all in one place.
         </p>
 
         <div class="hero-actions">
@@ -561,11 +581,10 @@
     </div>
 
     <!-- Hero visual — ticket previews -->
-    <!-- Hero visual — ticket previews dari database -->
-    <div class="hero-visual">
+        <div class="hero-visual">
         @php
             $emojis = ['🎵', '💻', '🎨', '🎪', '🎭', '🏆'];
-            $colors = ['#eef2ff', '#ecfdf5', '#fff7ed', '#fdf2f8', '#eff6ff', '#fefce8'];
+            $colors = ['#eff6ff', '#ecfdf5', '#fff7ed', '#fdf2f8', '#eff6ff', '#fefce8'];
         @endphp
 
         @forelse($events->take(3) as $i => $event)
@@ -574,7 +593,7 @@
                 @if($event->image)
                     <img src="{{ asset('storage/' . $event->image) }}" style="width:48px;height:48px;object-fit:cover;border-radius:12px;">
                 @else
-                    {{ $emojis[$i % count($emojis)] }}
+                    {{ category_icon($event->category) }}
                 @endif
             </div>
             <div class="ticket-info">
@@ -586,21 +605,15 @@
                     @endif
                 </div>
             </div>
-            <div class="ticket-price {{ $event->price == 0 ? 'style=color:#059669;' : '' }}">
-                @if($event->price == 0)
-                    <div class="ticket-price" style="color:#059669;">FREE</div>
-                @else
-                    <div class="ticket-price">Rp {{ number_format($event->price / 1000, 0) }}K</div>
-                @endif
-            </div>
+            <div class="ticket-price" @if($event->price == 0) style="color:#059669;" @endif>{{ money($event->price) }}</div>
         </div>
         @empty
-        {{-- Fallback kalau belum ada event --}}
+        {{-- Shown when there are no upcoming events --}}
         <div class="ticket-preview">
-            <div class="ticket-emoji" style="background:#eef2ff;">🎪</div>
+            <div class="ticket-emoji" style="background:#eff6ff;">🎪</div>
             <div class="ticket-info">
-                <div class="ticket-name">Belum ada event</div>
-                <div class="ticket-meta">Tambahkan event di panel admin</div>
+                <div class="ticket-name">No events yet</div>
+                <div class="ticket-meta">Add an event from the admin panel</div>
             </div>
             <div class="ticket-price">—</div>
         </div>
@@ -621,6 +634,20 @@
             <button type="submit" class="search-btn">Search</button>
         </div>
     </form>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cat-section">
+    <div class="cat-heading">Browse by category</div>
+    <div class="cat-row">
+        @foreach(config('sajilo.categories') as $key => $category)
+        <a href="{{ route('events.index', ['category' => $key]) }}" class="cat-chip">
+            <span>{{ $category['icon'] }}</span>
+            {{ $category['label'] }}
+            <span class="cat-count">{{ $categoryCounts[$key] ?? 0 }}</span>
+        </a>
+        @endforeach
+    </div>
 </section>
 
 <!-- EVENTS -->
@@ -652,7 +679,7 @@
                     <img src="{{ asset('storage/' . $event->image) }}"
                         style="width:100%;height:100%;object-fit:cover;display:block;">
                 @else
-                    🎪
+                    {{ category_icon($event->category) }}
                 @endif
                 <span class="event-quota-badge {{ $quotaClass }}">{{ $quotaLabel }}</span>
             </div>
@@ -666,6 +693,7 @@
                 </div>
                 @endif
 
+                <div class="event-cat">{{ category_icon($event->category) }} {{ category_label($event->category) }}</div>
                 <div class="event-title">{{ $event->title }}</div>
 
                 <div class="event-location">
@@ -677,12 +705,8 @@
 
                 <div class="event-footer">
                     <div>
-                        @if($event->price == 0)
-                            <div class="event-price free">FREE</div>
-                        @else
-                            <div class="event-price">Rp {{ number_format($event->price, 0, ',', '.') }}</div>
-                            <div class="event-price-label">per ticket</div>
-                        @endif
+                        <div class="event-price {{ $event->price == 0 ? 'free' : '' }}">{{ money($event->price) }}</div>
+                        <div class="event-price-label">starting price</div>
                     </div>
 
                     @if($quota > 0)

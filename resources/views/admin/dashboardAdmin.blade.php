@@ -7,7 +7,7 @@
 <style>
     /* ── WELCOME BANNER ── */
     .welcome-banner {
-        background: linear-gradient(135deg, #0f1117 0%, #1e1b4b 60%, #312e81 100%);
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
         border-radius: 18px;
         padding: 28px 32px;
         margin-bottom: 24px;
@@ -23,7 +23,7 @@
         position: absolute;
         top: -60px; right: -60px;
         width: 220px; height: 220px;
-        background: radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);
         pointer-events: none;
     }
 
@@ -32,7 +32,7 @@
         position: absolute;
         bottom: -40px; left: 30%;
         width: 160px; height: 160px;
-        background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
         pointer-events: none;
     }
 
@@ -43,14 +43,14 @@
 
     .welcome-greeting {
         font-size: 13px;
-        color: #a5b4fc;
+        color: #dbeafe;
         font-weight: 500;
         letter-spacing: 0.3px;
         margin-bottom: 6px;
     }
 
     .welcome-title {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 26px;
         font-weight: 700;
         color: #ffffff;
@@ -60,7 +60,7 @@
 
     .welcome-subtitle {
         font-size: 13px;
-        color: #818cf8;
+        color: #dbeafe;
         margin-top: 8px;
     }
 
@@ -75,8 +75,8 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        background: #6366f1;
-        color: white;
+        background: #ffffff;
+        color: #1d4ed8;
         padding: 10px 20px;
         border-radius: 10px;
         font-size: 13px;
@@ -85,12 +85,12 @@
         border: none;
         cursor: pointer;
         transition: all 0.2s;
-        box-shadow: 0 2px 10px rgba(99,102,241,0.4);
+        box-shadow: 0 2px 10px rgba(37,99,235,0.4);
     }
 
     .btn-primary:hover {
-        background: #4f46e5;
-        box-shadow: 0 4px 20px rgba(99,102,241,0.5);
+        background: #eff6ff;
+        box-shadow: 0 4px 20px rgba(37,99,235,0.5);
         transform: translateY(-1px);
     }
 
@@ -98,8 +98,8 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        background: rgba(255,255,255,0.08);
-        color: #c7d2fe;
+        background: rgba(255,255,255,0.14);
+        color: #ffffff;
         padding: 10px 18px;
         border-radius: 10px;
         font-size: 13px;
@@ -146,7 +146,7 @@
         border-radius: 14px 14px 0 0;
     }
 
-    .stat-card.indigo::after { background: linear-gradient(90deg, #6366f1, #818cf8); }
+    .stat-card.indigo::after { background: linear-gradient(90deg, #2563eb, #60a5fa); }
     .stat-card.green::after  { background: linear-gradient(90deg, #10b981, #34d399); }
     .stat-card.amber::after  { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
     .stat-card.rose::after   { background: linear-gradient(90deg, #f43f5e, #fb7185); }
@@ -165,7 +165,7 @@
         font-size: 18px;
     }
 
-    .stat-icon-wrap.indigo { background: #eef2ff; }
+    .stat-icon-wrap.indigo { background: #eff6ff; }
     .stat-icon-wrap.green  { background: #ecfdf5; }
     .stat-icon-wrap.amber  { background: #fffbeb; }
     .stat-icon-wrap.rose   { background: #fff1f2; }
@@ -185,7 +185,7 @@
     .stat-trend.flat { background: #f3f4f6; color: #6b7280; }
 
     .stat-value {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 28px;
         font-weight: 700;
         color: #111827;
@@ -231,13 +231,13 @@
     .card-icon {
         width: 32px; height: 32px;
         border-radius: 8px;
-        background: #eef2ff;
+        background: #eff6ff;
         display: flex; align-items: center; justify-content: center;
         font-size: 14px;
     }
 
     .card-title {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 14px;
         font-weight: 700;
         color: #111827;
@@ -251,7 +251,7 @@
 
     .view-all-link {
         font-size: 12px;
-        color: #6366f1;
+        color: #2563eb;
         font-weight: 500;
         text-decoration: none;
         display: flex; align-items: center; gap: 3px;
@@ -285,7 +285,7 @@
     }
 
     .event-table tr:last-child td { border-bottom: none; }
-    .event-table tbody tr:hover { background: #fafbff; }
+    .event-table tbody tr:hover { background: #f8fafc; }
 
     .event-name-cell { font-weight: 500; color: #111827; }
     .event-loc { font-size: 11.5px; color: #9ca3af; margin-top: 2px; }
@@ -338,11 +338,11 @@
         border: none;
         cursor: pointer;
         transition: all 0.15s;
-        background: #eef2ff;
-        color: #6366f1;
+        background: #eff6ff;
+        color: #2563eb;
     }
 
-    .action-btn-sm:hover { background: #e0e7ff; }
+    .action-btn-sm:hover { background: #dbeafe; }
 
     /* ── SIDEBAR CARDS ── */
     .sidebar-stack { display: flex; flex-direction: column; gap: 20px; }
@@ -371,11 +371,11 @@
     }
 
     .qa-btn:hover {
-        background: #eef2ff;
-        border-color: #e0e7ff;
-        color: #4f46e5;
+        background: #eff6ff;
+        border-color: #dbeafe;
+        color: #1d4ed8;
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(99,102,241,0.12);
+        box-shadow: 0 4px 12px rgba(37,99,235,0.12);
     }
 
     .qa-icon {
@@ -405,7 +405,7 @@
         transition: background 0.12s;
     }
 
-    .activity-item:hover { background: #fafbff; }
+    .activity-item:hover { background: #f8fafc; }
 
     .activity-dot {
         width: 32px; height: 32px;
@@ -417,7 +417,7 @@
     }
 
     .activity-dot.register { background: #ecfdf5; }
-    .activity-dot.create   { background: #eef2ff; }
+    .activity-dot.create   { background: #eff6ff; }
     .activity-dot.delete   { background: #fff1f2; }
     .activity-dot.update   { background: #fffbeb; }
 
@@ -438,12 +438,12 @@
         text-decoration: none;
     }
 
-    .upcoming-item:hover { background: #fafbff; }
+    .upcoming-item:hover { background: #f8fafc; }
 
     .upcoming-date-box {
         width: 42px; height: 42px;
         border-radius: 10px;
-        background: #eef2ff;
+        background: #eff6ff;
         display: flex; flex-direction: column;
         align-items: center; justify-content: center;
         flex-shrink: 0;
@@ -451,10 +451,10 @@
     }
 
     .upcoming-day {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 17px;
         font-weight: 700;
-        color: #6366f1;
+        color: #2563eb;
         line-height: 1;
     }
 
@@ -462,7 +462,7 @@
         font-size: 9px;
         font-weight: 600;
         text-transform: uppercase;
-        color: #818cf8;
+        color: #60a5fa;
         letter-spacing: 0.5px;
     }
 
@@ -498,7 +498,7 @@
     <div class="welcome-text">
         <div class="welcome-greeting">👋 Good day,</div>
         <div class="welcome-title">Welcome back, {{ auth()->user()->name }}!</div>
-        <div class="welcome-subtitle">Here's what's happening with your events today.</div>
+        <div class="welcome-subtitle">Total revenue so far: <strong>{{ money($totalRevenue, false) }}</strong> · {{ $refundRequests }} refund {{ Str::plural('request', $refundRequests) }} waiting.</div>
     </div>
     <div class="welcome-actions">
         <a href="{{ route('admin.events.create') }}" class="btn-primary">
@@ -521,7 +521,6 @@
     <div class="stat-card indigo">
         <div class="stat-top">
             <div class="stat-icon-wrap indigo">📅</div>
-            <span class="stat-trend up">↑ +3</span>
         </div>
         <div class="stat-value">{{ $totalEvents ?? $events->total() }}</div>
         <div class="stat-label">Total Events</div>
@@ -530,16 +529,14 @@
     <div class="stat-card green">
         <div class="stat-top">
             <div class="stat-icon-wrap green">🎟️</div>
-            <span class="stat-trend up">↑ +12</span>
         </div>
         <div class="stat-value">{{ $totalRegistrations ?? 0 }}</div>
-        <div class="stat-label">Total Registrations</div>
+        <div class="stat-label">Tickets Sold</div>
     </div>
 
     <div class="stat-card amber">
         <div class="stat-top">
             <div class="stat-icon-wrap amber">⏳</div>
-            <span class="stat-trend flat">— same</span>
         </div>
         <div class="stat-value">{{ $upcomingEvents ?? $events->filter(fn($e) => isset($e->event_date) && \Carbon\Carbon::parse($e->event_date)->isFuture())->count() }}</div>
         <div class="stat-label">Upcoming Events</div>
@@ -548,7 +545,6 @@
     <div class="stat-card rose">
         <div class="stat-top">
             <div class="stat-icon-wrap rose">🔥</div>
-            <span class="stat-trend down">↓ -1</span>
         </div>
         <div class="stat-value">{{ $soldOutEvents ?? $events->where('available_quota', 0)->count() }}</div>
         <div class="stat-label">Sold Out</div>
@@ -695,11 +691,15 @@
                     <div class="qa-icon">📋</div>
                     <span class="qa-label">All Events</span>
                 </a>
-                <a href="#" class="qa-btn">
+                <a href="{{ route('admin.users.index') }}" class="qa-btn">
                     <div class="qa-icon">👥</div>
-                    <span class="qa-label">Registrations</span>
+                    <span class="qa-label">Users ({{ $totalUsers }})</span>
                 </a>
-                <a href="#" class="qa-btn">
+                <a href="{{ route('admin.orders.index', ['status' => 'refund_requested']) }}" class="qa-btn">
+                    <div class="qa-icon">↩️</div>
+                    <span class="qa-label">Refunds ({{ $refundRequests }})</span>
+                </a>
+                <a href="{{ route('admin.reports.index') }}" class="qa-btn">
                     <div class="qa-icon">📊</div>
                     <span class="qa-label">Reports</span>
                 </a>

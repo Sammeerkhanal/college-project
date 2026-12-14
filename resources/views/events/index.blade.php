@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'All Events — BookTix')
+@section('title', request('category') ? category_label(request('category')) . ' Events' : 'All Events')
 
 @section('content')
 
@@ -17,7 +17,7 @@
     }
 
     .page-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 32px;
         font-weight: 700;
         color: var(--text);
@@ -54,7 +54,7 @@
 
     .search-wrap:focus-within {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
     }
 
     .search-wrap input {
@@ -151,15 +151,15 @@
         overflow: hidden;
     }
 
-    .event-card:nth-child(4n+1) .event-thumb { background: linear-gradient(135deg, #eef2ff, #ddd6fe); }
-    .event-card:nth-child(4n+2) .event-thumb { background: linear-gradient(135deg, #ecfdf5, #a7f3d0); }
-    .event-card:nth-child(4n+3) .event-thumb { background: linear-gradient(135deg, #fff7ed, #fed7aa); }
-    .event-card:nth-child(4n+0) .event-thumb { background: linear-gradient(135deg, #fdf2f8, #f9a8d4); }
+    .event-card:nth-child(4n+1) .event-thumb { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+    .event-card:nth-child(4n+2) .event-thumb { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+    .event-card:nth-child(4n+3) .event-thumb { background: linear-gradient(135deg, #eef2ff, #c7d7fe); }
+    .event-card:nth-child(4n+0) .event-thumb { background: linear-gradient(135deg, #f0f9ff, #cfe3fb); }
 
-    [data-theme="dark"] .event-card:nth-child(4n+1) .event-thumb { background: linear-gradient(135deg, #1e1b4b, #2e1065); }
-    [data-theme="dark"] .event-card:nth-child(4n+2) .event-thumb { background: linear-gradient(135deg, #052e16, #064e3b); }
-    [data-theme="dark"] .event-card:nth-child(4n+3) .event-thumb { background: linear-gradient(135deg, #431407, #7c2d12); }
-    [data-theme="dark"] .event-card:nth-child(4n+0) .event-thumb { background: linear-gradient(135deg, #4a044e, #831843); }
+    [data-theme="dark"] .event-card:nth-child(4n+1) .event-thumb { background: linear-gradient(135deg, #172554, #1e3a8a); }
+    [data-theme="dark"] .event-card:nth-child(4n+2) .event-thumb { background: linear-gradient(135deg, #0c2a43, #0c4a6e); }
+    [data-theme="dark"] .event-card:nth-child(4n+3) .event-thumb { background: linear-gradient(135deg, #1a2350, #23327a); }
+    [data-theme="dark"] .event-card:nth-child(4n+0) .event-thumb { background: linear-gradient(135deg, #0f2238, #1e3a5f); }
 
     .quota-badge {
         position: absolute;
@@ -190,7 +190,7 @@
     }
 
     .event-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 16px; font-weight: 600;
         color: var(--text);
         line-height: 1.35;
@@ -217,7 +217,7 @@
     }
 
     .event-price {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 18px; font-weight: 700;
         color: var(--text);
     }
@@ -249,7 +249,7 @@
 
     .empty-icon  { font-size: 52px; margin-bottom: 16px; }
     .empty-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px; font-weight: 600;
         color: var(--text); margin-bottom: 8px;
     }
@@ -268,18 +268,52 @@
         .filter-bar  { flex-direction: column; align-items: stretch; }
         .filter-btn  { justify-content: center; }
     }
+
+    /* ── CATEGORY CHIPS ── */
+    .cat-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cat-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 9px 16px; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--text-2); font-size: 14px; font-weight: 500;
+        text-decoration: none; transition: all 0.15s;
+    }
+    .cat-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cat-chip .cat-count { font-size: 12px; opacity: 0.7; }
+    .event-cat {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 11px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase;
+        color: var(--accent); margin-bottom: 6px;
+    }
+    .cat-row { margin-bottom: 20px; }
 </style>
 
 <div class="container">
 
     <!-- Page Header -->
     <div class="page-header">
-        <div class="page-title">All Events</div>
+        <div class="page-title">{{ request('category') ? category_label(request('category')) : 'All Events' }}</div>
         <div class="page-sub">Find events you'll love and book your tickets instantly</div>
+    </div>
+
+    <!-- Categories -->
+    <div class="cat-row">
+        <a href="{{ route('events.index', request()->except(['category', 'page'])) }}"
+           class="cat-chip {{ request('category') ? '' : 'active' }}">All</a>
+        @foreach(config('sajilo.categories') as $key => $category)
+        <a href="{{ route('events.index', array_merge(request()->except('page'), ['category' => $key])) }}"
+           class="cat-chip {{ request('category') === $key ? 'active' : '' }}">
+            <span>{{ $category['icon'] }}</span> {{ $category['label'] }}
+        </a>
+        @endforeach
     </div>
 
     <!-- Filter Bar -->
     <form method="GET" action="{{ route('events.index') }}">
+        @if(request('category'))
+            <input type="hidden" name="category" value="{{ request('category') }}">
+        @endif
         <div class="filter-bar">
             <div class="search-wrap">
                 <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--text-3);flex-shrink:0;">
@@ -303,7 +337,7 @@
                 Search
             </button>
 
-            @if(request('search') || request('status'))
+            @if(request('search') || request('status') || request('category'))
                 <a href="{{ route('events.index') }}" class="clear-link">
                     <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path d="M18 6L6 18M6 6l12 12"/>
@@ -332,8 +366,13 @@
             $eventDate  = $event->event_date ? \Carbon\Carbon::parse($event->event_date) : null;
         @endphp
         <a href="{{ route('events.show', $event) }}" class="event-card">
-            <div class="event-thumb">
-                🎪
+            <div class="event-thumb" style="{{ $event->image ? 'padding:0;font-size:0;' : '' }}">
+                @if($event->image)
+                    <img src="{{ asset('storage/' . $event->image) }}" alt=""
+                         style="width:100%;height:100%;object-fit:cover;display:block;">
+                @else
+                    {{ category_icon($event->category) }}
+                @endif
                 <span class="quota-badge {{ $quotaClass }}">{{ $quotaLabel }}</span>
             </div>
             <div class="event-body">
@@ -346,6 +385,7 @@
                 </div>
                 @endif
 
+                <div class="event-cat">{{ category_icon($event->category) }} {{ category_label($event->category) }}</div>
                 <div class="event-title">{{ $event->title }}</div>
 
                 <div class="event-location">
@@ -358,12 +398,8 @@
 
                 <div class="event-footer">
                     <div>
-                        @if($event->price == 0)
-                            <div class="event-price free">FREE</div>
-                        @else
-                            <div class="event-price">Rp {{ number_format($event->price, 0, ',', '.') }}</div>
-                            <div class="event-price-label">per ticket</div>
-                        @endif
+                        <div class="event-price {{ $event->price == 0 ? 'free' : '' }}">{{ money($event->price) }}</div>
+                        <div class="event-price-label">starting price</div>
                     </div>
 
                     @if($quota > 0)
@@ -381,11 +417,13 @@
             <div class="empty-desc">
                 @if(request('search'))
                     No events match "{{ request('search') }}". Try a different keyword.
+                @elseif(request('category'))
+                    There are no {{ strtolower(category_label(request('category'))) }} events right now. Try another category.
                 @else
                     There are no events available right now. Check back soon!
                 @endif
             </div>
-            @if(request('search') || request('status'))
+            @if(request('search') || request('status') || request('category'))
                 <a href="{{ route('events.index') }}" class="filter-btn" style="display:inline-flex;">
                     View All Events
                 </a>

@@ -1,182 +1,89 @@
-# 🎟️ BookTix
+# 🎟️ Sajilo Ticketing Sewa
 
-> A modern event ticket booking platform built with Laravel 12.
+A centralized event ticket booking platform for Nepal, built with Laravel 12.
+Customers browse events by category, book tickets online and get QR e-tickets;
+administrators manage events, ticket types, orders, refunds, users and sales reports.
 
-![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat&logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?style=flat&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat&logo=mysql&logoColor=white)
-![Midtrans](https://img.shields.io/badge/Payment-Midtrans-003CA6?style=flat)
+## Features
 
----
+### Users' portal
+- Register and log in (email verification required before booking)
+- Browse and search events by category: exhibitions, concerts, festivals, movies, kids, party, sports
+- Event page with every ticket type, its price and **live seat availability** (refreshed by AJAX every 10 seconds)
+- Book up to 10 tickets per order; free tickets are confirmed instantly
+- Checkout with a **simulated payment** (eSewa, Khalti, ConnectIPS, card) — see the note below
+- E-tickets with QR code, printable or saved as PDF from the browser
+- Booking history, cancellation of unpaid orders and refund requests for paid orders (until the event starts)
 
-## ✨ Features
+### Admin portal (`/admin/login`)
+- Create, edit and delete events, each with a category and one or more ticket types (name, price, quota)
+- Orders: confirm payment, cancel, approve or reject refund requests
+- Users: search, view booking history, block / unblock, change role, delete
+- Reports: revenue, tickets sold, sales by event and category, daily revenue, date range filter, CSV export
 
-### User
-- 🔐 Register & login with email verification
-- 🎪 Browse and search events
-- 🛒 Book event tickets
-- 💳 Payment via Midtrans Snap (BCA VA, GoPay, Credit Card, etc.)
-- 📋 Order history & ticket management
-- 🎫 Digital ticket after payment confirmed
+> **Payment is a demo.** No payment gateway is connected and no money is charged.
+> Confirming the checkout simply marks the order as paid and issues the tickets.
+> To accept real payments, replace `PaymentController` with an eSewa or Khalti integration.
 
-### Admin Panel
-- 📅 Create, edit, delete events
-- 📊 Manage orders & update status
-- 🎟️ Monitor ticket quota
-- 💰 Payment tracking via Midtrans webhook
+## Tech stack
 
----
+- **Backend** — PHP 8.2+, Laravel 12 (Blade templates, authentication, role-based access)
+- **Frontend** — HTML, CSS, JavaScript; Bootstrap 5 on the checkout, e-ticket, admin users and admin reports pages; AJAX for live availability
+- **Database** — MySQL (SQLite also works for local development)
+- **Build** — Vite
 
-## 🛠️ Tech Stack
+## Installation
 
-- **Backend** — Laravel 12, PHP 8.2
-- **Frontend** — Blade, Tailwind CSS, Vite
-- **Database** — MySQL
-- **Payment** — Midtrans Snap
-- **Email** — SMTP (Mailtrap for development)
-- **Auth** — Laravel Breeze with email verification
+Requirements: PHP 8.2 – 8.5, Composer, Node.js, and MySQL (for example through XAMPP).
 
----
-
-## 🚀 Installation
-
-### Requirements
-- PHP >= 8.2
-- Composer
-- MySQL
-- Node.js & NPM
-
-### Steps
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/fadliilysn/BookTix.git
-cd BookTix
-```
-
-**2. Install dependencies**
 ```bash
 composer install
 npm install
-```
-
-**3. Setup environment**
-```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-**4. Configure `.env`**
-```env
-DB_DATABASE=event_booking_db
-DB_USERNAME=your_db_username
-DB_PASSWORD=your_db_password
+Create a MySQL database named `sajilo_ticketing` and set the `DB_*` values in `.env`.
+To use SQLite instead, set `DB_CONNECTION=sqlite`, remove the other `DB_*` lines and run `touch database/database.sqlite`.
 
-MIDTRANS_SERVER_KEY=your_server_key
-MIDTRANS_CLIENT_KEY=your_client_key
-MIDTRANS_IS_PRODUCTION=false
-
-MAIL_MAILER=smtp
-MAIL_HOST=sandbox.smtp.mailtrap.io
-MAIL_PORT=2525
-MAIL_USERNAME=your_mailtrap_username
-MAIL_PASSWORD=your_mailtrap_password
-MAIL_FROM_ADDRESS="noreply@booktix.com"
-MAIL_FROM_NAME="BookTix"
-```
-
-**5. Run migrations & seeders**
 ```bash
-php artisan migrate
-php artisan db:seed
-```
-
-**6. Build assets**
-```bash
-npm run dev
-```
-
-**7. Start the server**
-```bash
+php artisan migrate --seed    # tables + sample events and accounts
+php artisan storage:link      # event images
+npm run build                 # or: npm run dev
 php artisan serve
 ```
 
-Visit `http://127.0.0.1:8000`
+Open http://127.0.0.1:8000
 
----
+## Sample accounts
 
-## 👤 Default Admin Account
+| Role | Email | Password | Login page |
+|------|-------|----------|------------|
+| Admin | `admin@mail.com` | `password` | `/admin/login` |
+| Customer | `test@example.com` | `password` | `/login` |
 
-After seeding, use this account to access the admin panel at `/admin/login`:
+New registrations must verify their email. With `MAIL_MAILER=log` (the default) the
+verification link is written to `storage/logs/laravel.log`; configure SMTP in `.env` to send real emails.
 
+## Tests
+
+```bash
+php artisan test
 ```
-Email    : admin@mail.com
-Password : password
-```
 
----
-
-## 💳 Payment Testing (Sandbox)
-
-| Method | Details |
-|--------|---------|
-| Credit Card | `4811 1111 1111 1114` · exp: `01/39` · CVV: `123` · OTP: `112233` |
-| BCA Virtual Account | Any amount, auto-approved |
-| GoPay | Simulator at https://simulator.sandbox.midtrans.com |
-
----
-
-## 📁 Project Structure
+## Project structure
 
 ```
 app/
-├── Http/
-│   ├── Controllers/
-│   │   ├── Admin/          # Admin panel controllers
-│   │   ├── Auth/           # Authentication controllers
-│   │   ├── EventController.php
-│   │   ├── UserOrderController.php
-│   │   ├── PaymentController.php
-│   │   └── MidtransWebhookController.php
-│   └── Middleware/
-│       └── RoleMiddleware.php
-├── Models/
-│   ├── User.php
-│   ├── Event.php
-│   ├── Order.php
-│   ├── OrderItem.php
-│   ├── Payment.php
-│   └── Ticket.php
-resources/
-├── views/
-│   ├── admin/              # Admin panel views
-│   ├── auth/               # Login, register, verify email
-│   ├── events/             # Event listing & detail
-│   ├── orders/             # Order history & detail
-│   └── layouts/            # User & admin layouts
+├── Http/Controllers/
+│   ├── Admin/               # Dashboard, events, orders, users, reports, admin login
+│   ├── Auth/                # Registration, login, email verification
+│   ├── EventController.php      # Browse, event page, availability (AJAX), booking
+│   ├── PaymentController.php    # Simulated checkout
+│   ├── UserOrderController.php  # Booking history, cancel, refund request
+│   └── TicketController.php     # E-tickets
+├── Models/                  # User, Event, TicketType, Order, OrderItem, Payment, Ticket
+├── Services/OrderService.php    # Booking, payment, cancellation and refund rules
+└── Support/helpers.php      # money(), category_label(), category_icon()
+config/sajilo.php            # Categories, currency, payment methods, order limit
 ```
-
----
-
-## 🔐 Roles
-
-| Role | Access |
-|------|--------|
-| `admin` | Admin panel (`/admin/*`) — manage events, orders |
-| `user` | User frontend — browse events, book tickets |
-
----
-
-## 📸 Screenshots
-
-> Coming soon
-
----
-
-## 📄 License
-
-This project is open-sourced for educational purposes.
-
----
-
-<p align="center">Built with ❤️ using Laravel</p>

@@ -14,6 +14,8 @@ test('new users can register', function () {
         'password_confirmation' => 'password',
     ]);
 
-    $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    // New accounts must verify their email before they can log in.
+    $this->assertGuest();
+    $this->assertDatabaseHas('users', ['email' => 'test@example.com', 'role' => 'user']);
+    $response->assertRedirect(route('login', absolute: false));
 });

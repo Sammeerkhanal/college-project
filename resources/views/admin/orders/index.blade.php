@@ -13,7 +13,7 @@
     }
 
     .page-header-left h2 {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px;
         font-weight: 700;
         color: #111827;
@@ -55,11 +55,11 @@
         border-radius: 14px 14px 0 0;
     }
 
-    .stat-card.indigo::after { background: linear-gradient(90deg, #6366f1, #818cf8); }
+    .stat-card.indigo::after { background: linear-gradient(90deg, #2563eb, #60a5fa); }
     .stat-card.amber::after  { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
     .stat-card.green::after  { background: linear-gradient(90deg, #10b981, #34d399); }
     .stat-card.rose::after   { background: linear-gradient(90deg, #f43f5e, #fb7185); }
-    .stat-card.violet::after { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+    .stat-card.violet::after { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
 
     .stat-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
 
@@ -71,14 +71,14 @@
         font-size: 18px;
     }
 
-    .stat-icon.indigo { background: #eef2ff; }
+    .stat-icon.indigo { background: #eff6ff; }
     .stat-icon.amber  { background: #fffbeb; }
     .stat-icon.green  { background: #ecfdf5; }
     .stat-icon.rose   { background: #fff1f2; }
     .stat-icon.violet { background: #f5f3ff; }
 
     .stat-value {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px;
         font-weight: 700;
         color: #111827;
@@ -155,11 +155,11 @@
         cursor: pointer;
         font-family: 'DM Sans', sans-serif;
         transition: all 0.15s;
-        background: #6366f1;
+        background: #2563eb;
         color: white;
     }
 
-    .filter-btn:hover { background: #4f46e5; }
+    .filter-btn:hover { background: #1d4ed8; }
 
     table { width: 100%; border-collapse: collapse; }
 
@@ -187,15 +187,15 @@
     }
 
     tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #fafbff; }
+    tbody tr:hover { background: #f8fafc; }
     tbody tr { transition: background 0.12s; }
 
     /* Order ID */
     .order-id {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 13px;
         font-weight: 600;
-        color: #6366f1;
+        color: #2563eb;
     }
 
     /* User cell */
@@ -208,9 +208,9 @@
     .user-ava {
         width: 32px; height: 32px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        background: linear-gradient(135deg, #2563eb, #06b6d4);
         display: flex; align-items: center; justify-content: center;
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 11px;
         font-weight: 700;
         color: white;
@@ -233,6 +233,8 @@
     .status-badge.pending    { background: #fffbeb; color: #d97706; }
     .status-badge.paid       { background: #ecfdf5; color: #059669; }
     .status-badge.cancelled  { background: #fff1f2; color: #e11d48; }
+    .status-badge.refund_requested { background: #eff6ff; color: #2563eb; }
+    .status-badge.refunded { background: #f5f3ff; color: #7c3aed; }
 
     /* Payment badge */
     .pay-badge {
@@ -270,8 +272,8 @@
         transition: all 0.15s;
     }
 
-    .action-btn.view { background: #eef2ff; color: #6366f1; }
-    .action-btn.view:hover { background: #e0e7ff; }
+    .action-btn.view { background: #eff6ff; color: #2563eb; }
+    .action-btn.view:hover { background: #dbeafe; }
 
     /* Table footer */
     .table-footer {
@@ -287,7 +289,7 @@
     /* Empty */
     .empty-state { padding: 60px 20px; text-align: center; }
     .empty-icon  { font-size: 36px; margin-bottom: 10px; }
-    .empty-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; color: #374151; }
+    .empty-title { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; color: #374151; }
     .empty-desc  { font-size: 13px; color: #9ca3af; margin-top: 4px; }
 
     /* items preview */
@@ -340,17 +342,17 @@
             <div class="stat-label">Paid</div>
         </div>
     </div>
-    <div class="stat-card rose">
-        <div class="stat-icon rose">❌</div>
+    <a href="{{ route('admin.orders.index', ['status' => 'refund_requested']) }}" class="stat-card rose" style="text-decoration:none;">
+        <div class="stat-icon rose">↩️</div>
         <div>
-            <div class="stat-value">{{ $stats['cancelled'] }}</div>
-            <div class="stat-label">Cancelled</div>
+            <div class="stat-value">{{ $stats['refunds'] }}</div>
+            <div class="stat-label">Refund Requests</div>
         </div>
-    </div>
+    </a>
     <div class="stat-card violet">
         <div class="stat-icon violet">💰</div>
         <div>
-            <div class="stat-value">Rp {{ number_format($stats['revenue'], 0, ',', '.') }}</div>
+            <div class="stat-value">{{ money($stats['revenue'], false) }}</div>
             <div class="stat-label">Total Revenue</div>
         </div>
     </div>
@@ -368,7 +370,7 @@
                 </svg>
                 <input type="text" name="search"
                        value="{{ request('search') }}"
-                       placeholder="Search by name or email...">
+                       placeholder="Search by order code, name or email...">
             </div>
 
             <select name="status" class="filter-select" onchange="this.form.submit()">
@@ -376,6 +378,8 @@
                 <option value="pending"   {{ request('status') == 'pending'   ? 'selected' : '' }}>Pending</option>
                 <option value="paid"      {{ request('status') == 'paid'      ? 'selected' : '' }}>Paid</option>
                 <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+                <option value="refund_requested" {{ request('status') == 'refund_requested' ? 'selected' : '' }}>Refund requested</option>
+                <option value="refunded"  {{ request('status') == 'refunded'  ? 'selected' : '' }}>Refunded</option>
             </select>
 
             <button type="submit" class="filter-btn">
@@ -415,7 +419,7 @@
                 @forelse($orders as $order)
                 <tr>
                     <td>
-                        <span class="order-id">#{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</span>
+                        <span class="order-id">{{ $order->order_code }}</span>
                     </td>
                     <td>
                         <div class="user-cell">
@@ -432,24 +436,24 @@
                         <div class="items-preview">
                             @foreach($order->items->take(2) as $item)
                                 <div class="item-line">
-                                    <strong>{{ $item->quantity }}x</strong> {{ $item->event->title ?? 'Event deleted' }}
+                                    <strong>{{ $item->quantity }}×</strong> {{ $item->ticketType->name ?? 'Ticket' }} — {{ $item->event->title ?? 'Event removed' }}
                                 </div>
                             @endforeach
                             @if($order->items->count() > 2)
-                                <div class="item-line" style="color:#6366f1;">
+                                <div class="item-line" style="color:#2563eb;">
                                     +{{ $order->items->count() - 2 }} more
                                 </div>
                             @endif
                         </div>
                     </td>
                     <td>
-                        <span class="price-text">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+                        <span class="price-text">{{ money($order->total_price) }}</span>
                     </td>
                     <td>
                         @if($order->payment)
-                            <span class="pay-badge {{ $order->payment->status === 'paid' ? 'paid' : 'pending' }}">
-                                {{ ucfirst($order->payment->status) }}
-                                · {{ $order->payment->payment_method }}
+                            <span class="pay-badge {{ $order->payment->transaction_status === 'success' ? 'paid' : 'pending' }}">
+                                {{ ucfirst($order->payment->transaction_status) }}
+                                · {{ config('sajilo.payment_methods')[$order->payment->payment_type] ?? ucfirst($order->payment->payment_type) }}
                             </span>
                         @else
                             <span class="pay-badge none">No payment</span>
@@ -457,11 +461,7 @@
                     </td>
                     <td>
                         <span class="status-badge {{ $order->status }}">
-                            @if($order->status === 'pending') ⏳
-                            @elseif($order->status === 'paid') ✅
-                            @else ❌
-                            @endif
-                            {{ ucfirst($order->status) }}
+                            {{ $order->statusIcon() }} {{ $order->statusLabel() }}
                         </span>
                     </td>
                     <td style="font-size:12px;color:#6b7280;white-space:nowrap;">

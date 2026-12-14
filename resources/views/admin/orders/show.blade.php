@@ -23,7 +23,7 @@
     .back-btn:hover { background: #f9fafb; color: #374151; }
 
     .page-title-text {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px; font-weight: 700;
         color: #111827; letter-spacing: -0.3px;
     }
@@ -33,9 +33,9 @@
     .order-id-badge {
         display: inline-flex; align-items: center; gap: 5px;
         padding: 4px 12px;
-        background: #eef2ff; border: 1px solid #c7d2fe;
+        background: #eff6ff; border: 1px solid #bfdbfe;
         border-radius: 20px; font-size: 12px;
-        color: #6366f1; font-weight: 600;
+        color: #2563eb; font-weight: 600;
     }
 
     /* Layout */
@@ -65,13 +65,13 @@
 
     .card-icon {
         width: 30px; height: 30px; border-radius: 8px;
-        background: #eef2ff;
+        background: #eff6ff;
         display: flex; align-items: center; justify-content: center;
         font-size: 14px;
     }
 
     .card-title {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 14px; font-weight: 700; color: #111827;
     }
 
@@ -97,9 +97,9 @@
 
     .user-avatar-lg {
         width: 48px; height: 48px; border-radius: 50%;
-        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        background: linear-gradient(135deg, #2563eb, #06b6d4);
         display: flex; align-items: center; justify-content: center;
-        font-family: 'Syne', sans-serif; font-size: 16px;
+        font-family: 'DM Sans', sans-serif; font-size: 16px;
         font-weight: 700; color: white; flex-shrink: 0;
     }
 
@@ -146,12 +146,12 @@
         align-items: center;
         padding: 16px 22px;
         border-top: 2px solid #f3f4f6;
-        background: #fafbff;
+        background: #f8fafc;
     }
 
     .total-label { font-size: 14px; font-weight: 600; color: #374151; }
     .total-value {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 20px; font-weight: 700; color: #111827;
     }
 
@@ -165,6 +165,22 @@
     .status-badge.pending   { background: #fffbeb; color: #d97706; }
     .status-badge.paid      { background: #ecfdf5; color: #059669; }
     .status-badge.cancelled { background: #fff1f2; color: #e11d48; }
+    .status-badge.refund_requested { background: #eff6ff; color: #2563eb; }
+    .status-badge.refunded { background: #f5f3ff; color: #7c3aed; }
+    .act-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .act-note { font-size: 12.5px; color: #6b7280; line-height: 1.55; }
+    .act-note strong { color: #111827; }
+    .act-textarea {
+        width: 100%; min-height: 70px; padding: 9px 11px; border-radius: 10px; resize: vertical;
+        border: 1px solid #e5e7eb; background: #f9fafb; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #111827;
+    }
+    .act-textarea:focus { outline: 2px solid #2563eb; outline-offset: 1px; }
+    .update-btn.secondary { background: #fff; color: #374151; border: 1px solid #e5e7eb; box-shadow: none; }
+    .update-btn.secondary:hover { background: #f9fafb; box-shadow: none; }
+    .update-btn.danger { background: #fff; color: #dc2626; border: 1px solid #fecaca; box-shadow: none; }
+    .update-btn.danger:hover { background: #fff5f5; box-shadow: none; }
+    .reason-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #1e3a8a; line-height: 1.5; }
+    .ticket-item.void .ticket-code-box { text-decoration: line-through; opacity: 0.6; }
 
     /* Sidebar */
     .sidebar-card {
@@ -186,12 +202,12 @@
     }
 
     .status-option:has(input:checked) {
-        border-color: #6366f1;
-        background: #eef2ff;
+        border-color: #2563eb;
+        background: #eff6ff;
     }
 
     .status-option input[type="radio"] {
-        accent-color: #6366f1;
+        accent-color: #2563eb;
         width: 15px; height: 15px;
         cursor: pointer;
     }
@@ -207,17 +223,17 @@
         width: 100%;
         display: flex; align-items: center; justify-content: center; gap: 7px;
         padding: 11px; border-radius: 10px;
-        background: #6366f1; color: white;
+        background: #2563eb; color: white;
         font-size: 13px; font-weight: 500;
         font-family: 'DM Sans', sans-serif;
         border: none; cursor: pointer;
         transition: all 0.2s;
-        box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+        box-shadow: 0 2px 8px rgba(37,99,235,0.3);
     }
 
     .update-btn:hover {
-        background: #4f46e5;
-        box-shadow: 0 4px 14px rgba(99,102,241,0.4);
+        background: #1d4ed8;
+        box-shadow: 0 4px 14px rgba(37,99,235,0.4);
     }
 
     /* Tickets */
@@ -231,13 +247,13 @@
     }
 
     .ticket-item:last-child { border-bottom: none; }
-    .ticket-item:hover { background: #fafbff; }
+    .ticket-item:hover { background: #f8fafc; }
 
     .ticket-code-box {
         font-family: 'Courier New', monospace;
         font-size: 12px; font-weight: 600;
-        color: #6366f1;
-        background: #eef2ff;
+        color: #2563eb;
+        background: #eff6ff;
         padding: 4px 10px;
         border-radius: 6px;
         letter-spacing: 1px;
@@ -294,27 +310,12 @@
     <div>
         <div style="display:flex;align-items:center;gap:10px;">
             <div class="page-title-text">Order Detail</div>
-            <span class="order-id-badge">#{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</span>
-            <span class="status-badge {{ $order->status }}">
-                @if($order->status === 'pending') ⏳
-                @elseif($order->status === 'paid') ✅
-                @else ❌
-                @endif
-                {{ ucfirst($order->status) }}
-            </span>
+            <span class="order-id-badge">{{ $order->order_code }}</span>
+            <span class="status-badge {{ $order->status }}">{{ $order->statusIcon() }} {{ $order->statusLabel() }}</span>
         </div>
         <div class="page-sub">Placed on {{ $order->created_at->format('d F Y, H:i') }}</div>
     </div>
 </div>
-
-@if(session('success'))
-<div class="flash flash-success">
-    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-    </svg>
-    {{ session('success') }}
-</div>
-@endif
 
 <div class="detail-layout">
 
@@ -335,6 +336,9 @@
                     <div class="user-detail-name">{{ $order->user->name ?? 'Unknown User' }}</div>
                     <div class="user-detail-email">{{ $order->user->email ?? '-' }}</div>
                     <span class="user-detail-role">{{ ucfirst($order->user->role ?? 'user') }}</span>
+                    @if($order->user)
+                        <a href="{{ route('admin.users.show', $order->user) }}" style="font-size:12px;color:#2563eb;margin-left:8px;">View profile →</a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -351,6 +355,7 @@
                     <thead>
                         <tr>
                             <th>Event</th>
+                            <th>Ticket</th>
                             <th>Unit Price</th>
                             <th>Qty</th>
                             <th style="text-align:right;">Subtotal</th>
@@ -360,10 +365,10 @@
                         @foreach($order->items as $item)
                         <tr>
                             <td>
-                                <div class="event-title-item">{{ $item->event->title ?? 'Event deleted' }}</div>
+                                <div class="event-title-item">{{ $item->event->title ?? 'Event removed' }}</div>
                                 @if($item->event && $item->event->event_date)
                                     <div class="event-date-item">
-                                        📅 {{ \Carbon\Carbon::parse($item->event->event_date)->format('d M Y, H:i') }}
+                                        📅 {{ $item->event->event_date->format('d M Y, g:i A') }}
                                     </div>
                                 @endif
                                 @if($item->event && $item->event->location)
@@ -372,12 +377,11 @@
                                     </div>
                                 @endif
                             </td>
-                            <td>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</td>
+                            <td>{{ $item->ticketType->name ?? 'General' }}</td>
+                            <td>{{ money($item->unit_price) }}</td>
                             <td>{{ $item->quantity }}</td>
                             <td style="text-align:right;">
-                                <span class="subtotal">
-                                    Rp {{ number_format($item->subtotal * $item->quantity, 0, ',', '.') }}
-                                </span>
+                                <span class="subtotal">{{ money($item->subtotal) }}</span>
                             </td>
                         </tr>
                         @endforeach
@@ -387,7 +391,7 @@
 
             <div class="total-row">
                 <span class="total-label">Total Amount</span>
-                <span class="total-value">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+                <span class="total-value">{{ money($order->total_price) }}</span>
             </div>
         </div>
 
@@ -400,9 +404,12 @@
             </div>
             <div class="ticket-list">
                 @foreach($order->tickets as $ticket)
-                <div class="ticket-item">
+                <div class="ticket-item {{ $ticket->status === 'cancelled' ? 'void' : '' }}">
                     <div class="ticket-code-box">{{ $ticket->ticket_code }}</div>
-                    <div class="ticket-event-name">{{ $ticket->event->title ?? '-' }}</div>
+                    <div class="ticket-event-name">
+                        {{ $ticket->ticketType->name ?? 'Ticket' }} · {{ $ticket->event->title ?? '-' }}
+                        @if($ticket->status === 'cancelled') · <strong>Void</strong> @endif
+                    </div>
                 </div>
                 @endforeach
             </div>
@@ -414,49 +421,76 @@
     <!-- RIGHT: Sidebar -->
     <div>
 
-        <!-- Update Status -->
+        <!-- Actions -->
         <div class="sidebar-card">
             <div class="card-header">
                 <div class="card-icon">🔄</div>
-                <div class="card-title">Update Status</div>
+                <div class="card-title">Manage Order</div>
             </div>
-            <form action="{{ route('admin.orders.status', $order) }}" method="POST">
-                @csrf
-                @method('PATCH')
-                <div class="status-form">
-                    <label class="status-option">
-                        <input type="radio" name="status" value="pending"
-                               {{ $order->status === 'pending' ? 'checked' : '' }}>
-                        <div class="status-option-label">
-                            <span class="status-option-name">⏳ Pending</span>
-                            <span class="status-option-desc">Awaiting payment</span>
-                        </div>
-                    </label>
-                    <label class="status-option">
-                        <input type="radio" name="status" value="paid"
-                               {{ $order->status === 'paid' ? 'checked' : '' }}>
-                        <div class="status-option-label">
-                            <span class="status-option-name">✅ Paid</span>
-                            <span class="status-option-desc">Payment confirmed</span>
-                        </div>
-                    </label>
-                    <label class="status-option">
-                        <input type="radio" name="status" value="cancelled"
-                               {{ $order->status === 'cancelled' ? 'checked' : '' }}>
-                        <div class="status-option-label">
-                            <span class="status-option-name">❌ Cancelled</span>
-                            <span class="status-option-desc">Order cancelled</span>
-                        </div>
-                    </label>
+            <div class="act-body">
+                @if($order->status === 'pending')
+                    <div class="act-note">This order is waiting for payment. The seats are reserved for the customer.</div>
+                    <form action="{{ route('admin.orders.status', $order) }}" method="POST"
+                          onsubmit="return confirm('Mark this order as paid and issue the tickets?');">
+                        @csrf @method('PATCH')
+                        <input type="hidden" name="action" value="mark_paid">
+                        <button type="submit" class="update-btn">✅ Mark as Paid</button>
+                    </form>
+                    <form action="{{ route('admin.orders.status', $order) }}" method="POST"
+                          onsubmit="return confirm('Cancel this order and release the seats?');">
+                        @csrf @method('PATCH')
+                        <input type="hidden" name="action" value="cancel">
+                        <button type="submit" class="update-btn danger">Cancel Order</button>
+                    </form>
 
-                    <button type="submit" class="update-btn">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path d="M5 13l4 4L19 7"/>
-                        </svg>
-                        Save Status
-                    </button>
-                </div>
-            </form>
+                @elseif($order->status === 'refund_requested')
+                    <div class="act-note">
+                        The customer asked for a refund on <strong>{{ $order->refund_requested_at?->format('d M Y, g:i A') }}</strong>.
+                    </div>
+                    <div class="reason-box">“{{ $order->refund_reason }}”</div>
+                    <form action="{{ route('admin.orders.status', $order) }}" method="POST" id="refundDecision">
+                        @csrf @method('PATCH')
+                        <textarea name="note" class="act-textarea" maxlength="500"
+                                  placeholder="Optional note to the customer">{{ old('note') }}</textarea>
+                        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                            <button type="submit" name="action" value="refund" class="update-btn"
+                                    onclick="return confirm('Approve the refund of {{ money($order->total_price, false) }}? The tickets become void and the seats go back on sale.');">
+                                💸 Approve Refund ({{ money($order->total_price, false) }})
+                            </button>
+                            <button type="submit" name="action" value="reject_refund" class="update-btn secondary"
+                                    onclick="return confirm('Reject this refund request? The order stays paid.');">
+                                Reject Request
+                            </button>
+                        </div>
+                    </form>
+
+                @elseif($order->status === 'paid')
+                    <div class="act-note">This order is paid and its tickets are valid.</div>
+                    @if($order->refund_note)
+                        <div class="act-note">A refund request was rejected earlier: <strong>{{ $order->refund_note }}</strong></div>
+                    @endif
+                    <form action="{{ route('admin.orders.status', $order) }}" method="POST"
+                          onsubmit="return confirm('Refund {{ money($order->total_price, false) }}? The tickets become void and the seats go back on sale.');">
+                        @csrf @method('PATCH')
+                        <input type="hidden" name="action" value="refund">
+                        <textarea name="note" class="act-textarea" maxlength="500" placeholder="Optional note to the customer"></textarea>
+                        <button type="submit" class="update-btn danger" style="margin-top:8px;">Refund This Order</button>
+                    </form>
+
+                @elseif($order->status === 'refunded')
+                    <div class="act-note">
+                        Refunded <strong>{{ money($order->total_price, false) }}</strong> on
+                        <strong>{{ $order->refunded_at?->format('d M Y, g:i A') }}</strong>. The tickets are void.
+                    </div>
+                    @if($order->refund_reason)<div class="reason-box">“{{ $order->refund_reason }}”</div>@endif
+                    @if($order->refund_note)<div class="act-note">Note to customer: <strong>{{ $order->refund_note }}</strong></div>@endif
+
+                @else
+                    <div class="act-note">
+                        This order was cancelled{{ $order->cancelled_at ? ' on ' . $order->cancelled_at->format('d M Y, g:i A') : '' }}. No further action is possible.
+                    </div>
+                @endif
+            </div>
         </div>
 
         <!-- Payment Info -->
@@ -469,7 +503,7 @@
             <div class="payment-grid">
                 <div class="pay-row">
                     <span class="pay-key">Method</span>
-                    <span class="pay-val">{{ ucfirst($order->payment->payment_type ?? '-') }}</span>
+                    <span class="pay-val">{{ (config('sajilo.payment_methods') + ['free' => 'Free ticket', 'manual' => 'Confirmed by admin'])[$order->payment->payment_type] ?? ucfirst($order->payment->payment_type ?? '-') }}</span>
                 </div>
                 <div class="divider-line"></div>
                 <div class="pay-row">
@@ -484,7 +518,7 @@
                     <span class="pay-val">
                         @php
                             $pStatus = $order->payment->transaction_status ?? 'pending';
-                            $pClass  = in_array($pStatus, ['settlement', 'capture']) ? 'paid' : ($pStatus === 'pending' ? 'pending' : 'cancelled');
+                            $pClass  = match ($pStatus) { 'success' => 'paid', 'refunded' => 'refunded', 'pending' => 'pending', default => 'cancelled' };
                         @endphp
                         <span class="status-badge {{ $pClass }}" style="padding:3px 10px;font-size:11px;">
                             {{ ucfirst($pStatus) }}
@@ -516,12 +550,12 @@
             <div class="payment-grid">
                 <div class="pay-row">
                     <span class="pay-key">Order ID</span>
-                    <span class="pay-val" style="color:#6366f1;">#{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</span>
+                    <span class="pay-val" style="color:#2563eb;">{{ $order->order_code }}</span>
                 </div>
                 <div class="divider-line"></div>
                 <div class="pay-row">
                     <span class="pay-key">Items</span>
-                    <span class="pay-val">{{ $order->items->count() }} item(s)</span>
+                    <span class="pay-val">{{ $order->items->sum('quantity') }} seat(s)</span>
                 </div>
                 <div class="divider-line"></div>
                 <div class="pay-row">

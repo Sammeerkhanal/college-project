@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin') — BookTix</title>
+    <title>@yield('title', 'Admin') — Sajilo Ticketing Sewa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- Pages built with Bootstrap push its stylesheet here, before the panel styles. --}}
+    @stack('framework')
     <style>
         :root {
-            --sidebar-bg: #0f1117;
-            --sidebar-border: rgba(255,255,255,0.06);
-            --accent: #6366f1;
-            --accent-light: #818cf8;
-            --accent-glow: rgba(99,102,241,0.15);
+            --sidebar-bg: #ffffff;
+            --sidebar-border: #e2e8f0;
+            --accent: #2563eb;
+            --accent-light: #2563eb;
+            --accent-glow: #eff6ff;
             --text-muted: #6b7280;
             --surface: #ffffff;
-            --surface-2: #f8f9fc;
+            --surface-2: #f5f8fc;
             --border: #e5e7eb;
         }
 
@@ -49,7 +51,7 @@
             position: absolute;
             top: -80px; left: -80px;
             width: 240px; height: 240px;
-            background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+            background: none;
             pointer-events: none;
         }
 
@@ -64,18 +66,17 @@
 
         .brand-icon {
             width: 34px; height: 34px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            background: #2563eb;
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-size: 16px;
-            box-shadow: 0 0 20px rgba(99,102,241,0.4);
         }
 
         .brand-name {
-            font-family: 'Syne', sans-serif;
+            font-family: 'DM Sans', sans-serif;
             font-weight: 700;
             font-size: 18px;
-            color: #ffffff;
+            color: #0f172a;
             letter-spacing: -0.3px;
         }
 
@@ -96,7 +97,7 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1.2px;
-            color: #374151;
+            color: #94a3b8;
             padding: 8px 10px 6px;
             margin-top: 8px;
         }
@@ -107,23 +108,23 @@
             gap: 11px;
             padding: 10px 12px;
             border-radius: 10px;
-            color: #9ca3af;
+            color: #475569;
             text-decoration: none;
             font-size: 14px;
-            font-weight: 400;
+            font-weight: 500;
             transition: all 0.18s ease;
             position: relative;
         }
 
         .nav-link:hover {
-            background: rgba(255,255,255,0.05);
-            color: #e5e7eb;
+            background: #f1f5f9;
+            color: #0f172a;
         }
 
         .nav-link.active {
             background: var(--accent-glow);
             color: var(--accent-light);
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .nav-link.active::before {
@@ -166,15 +167,16 @@
             gap: 10px;
             padding: 10px 12px;
             border-radius: 10px;
-            background: rgba(255,255,255,0.04);
+            background: #f5f8fc;
+            border: 1px solid #e2e8f0;
         }
 
         .user-avatar {
             width: 34px; height: 34px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Syne', sans-serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 13px;
             font-weight: 700;
             color: white;
@@ -184,8 +186,8 @@
         .user-info { flex: 1; min-width: 0; }
         .user-name {
             font-size: 13px;
-            font-weight: 500;
-            color: #e5e7eb;
+            font-weight: 600;
+            color: #0f172a;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -222,7 +224,7 @@
         }
 
         .page-title {
-            font-family: 'Syne', sans-serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 18px;
             font-weight: 700;
             color: #111827;
@@ -310,6 +312,10 @@
             border: 1px solid #fecaca;
             color: #dc2626;
         }
+
+        /* Keep the panel chrome intact on pages that also load Bootstrap. */
+        .breadcrumb { margin: 0; padding: 0; display: block; }
+        .sidebar .nav-link { display: flex; }
     </style>
 </head>
 
@@ -320,7 +326,7 @@
     <aside class="sidebar">
         <div class="sidebar-brand">
             <div class="brand-icon">🎪</div>
-            <div class="brand-name">Book<span>Tix</span></div>
+            <div class="brand-name">Sajilo<span>Ticketing</span></div>
         </div>
 
         <nav class="sidebar-nav">
@@ -353,9 +359,28 @@
                     <path d="M9 12h6M9 16h4"/>
                 </svg>
                 Orders
-                @if(isset($pendingOrderCount) && $pendingOrderCount > 0)
-                    <span class="nav-badge">{{ $pendingOrderCount }}</span>
+                @if(isset($refundRequestCount) && $refundRequestCount > 0)
+                    <span class="nav-badge" title="Refund requests waiting">{{ $refundRequestCount }}</span>
                 @endif
+            </a>
+
+            <a href="{{ route('admin.users.index') }}"
+               class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
+                <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                Users
+            </a>
+
+            <span class="nav-section-label">Insights</span>
+
+            <a href="{{ route('admin.reports.index') }}"
+               class="nav-link {{ request()->is('admin/reports*') ? 'active' : '' }}">
+                <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>
+                </svg>
+                Reports
             </a>
         </nav>
 
@@ -383,11 +408,11 @@
             </div>
 
             <div class="topbar-right">
-                <button class="topbar-btn" title="Notifications">
+                <a href="{{ route('home') }}" class="topbar-btn" title="View the public site" target="_blank" rel="noopener">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/>
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
                     </svg>
-                </button>
+                </a>
 
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf

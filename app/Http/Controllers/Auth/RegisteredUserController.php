@@ -44,16 +44,16 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        // Login sementara untuk trigger email verifikasi
+        // Log in briefly so the verification email is sent
         Auth::login($user);
         $user->sendEmailVerificationNotification();
 
-        // Logout paksa, harus login ulang setelah verifikasi
+        // Then sign out: the user logs in again once the email is verified
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
         return redirect()->route('login')
-            ->with('status', 'Akun berhasil dibuat! Cek email kamu untuk verifikasi sebelum login.');
+            ->with('status', 'Account created! Check your email to verify it before logging in.');
     }
 }

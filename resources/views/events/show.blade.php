@@ -40,12 +40,12 @@
         height: 240px;
         display: flex; align-items: center; justify-content: center;
         font-size: 80px;
-        background: linear-gradient(135deg, #eef2ff, #ddd6fe);
+        background: linear-gradient(135deg, #eff6ff, #bfdbfe);
         position: relative;
     }
 
     [data-theme="dark"] .event-banner {
-        background: linear-gradient(135deg, #1e1b4b, #2e1065);
+        background: linear-gradient(135deg, #172554, #1e3a8a);
     }
 
     .event-status-badge {
@@ -67,7 +67,7 @@
     .event-hero-body { padding: 28px; }
 
     .event-title-main {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 30px; font-weight: 700;
         color: var(--text);
         letter-spacing: -0.5px;
@@ -126,7 +126,7 @@
     }
 
     .card-title {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 15px; font-weight: 600; color: var(--text);
     }
 
@@ -183,7 +183,7 @@
     }
 
     .price-display {
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 34px;
         font-weight: 700;
         color: var(--text);
@@ -236,7 +236,7 @@
         border-left: 1px solid var(--border);
         border-right: 1px solid var(--border);
         background: transparent;
-        font-family: 'Fraunces', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 18px; font-weight: 700;
         color: var(--text);
         outline: none;
@@ -282,13 +282,13 @@
         font-family: 'DM Sans', sans-serif;
         border: none; cursor: pointer;
         transition: all 0.2s;
-        box-shadow: 0 3px 12px rgba(99,102,241,0.35);
+        box-shadow: 0 3px 12px rgba(37,99,235,0.35);
         text-decoration: none;
     }
 
     .book-now-btn:hover:not(:disabled) {
         background: var(--accent-dark);
-        box-shadow: 0 6px 20px rgba(99,102,241,0.45);
+        box-shadow: 0 6px 20px rgba(37,99,235,0.45);
         transform: translateY(-1px);
     }
 
@@ -304,7 +304,7 @@
     .login-prompt {
         padding: 14px;
         background: var(--accent-soft);
-        border: 1px solid rgba(99,102,241,0.2);
+        border: 1px solid rgba(37,99,235,0.2);
         border-radius: 12px;
         text-align: center;
     }
@@ -336,6 +336,41 @@
         .booking-card { position: static; }
         .event-meta-grid { grid-template-columns: 1fr; }
     }
+
+    /* ── TICKET TYPES ── */
+    .type-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .type-option {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 14px; border-radius: 10px;
+        border: 1.5px solid var(--border); background: var(--surface);
+        cursor: pointer; transition: all 0.15s;
+    }
+    .type-option:hover { border-color: var(--border-2); }
+    .type-option.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .type-option.sold-out { opacity: 0.55; cursor: not-allowed; }
+    .type-option input { accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+    .type-main { flex: 1; min-width: 0; }
+    .type-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .type-left { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+    .type-left.low { color: #d97706; }
+    .type-left.none { color: #dc2626; }
+    .type-price { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .type-price.free { color: #059669; }
+    .event-cat-pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+        background: var(--accent-soft); color: var(--accent);
+        font-size: 12px; font-weight: 600; text-decoration: none;
+    }
+    .live-dot {
+        display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+        background: #10b981; margin-right: 6px; vertical-align: middle;
+    }
+    .closed-note {
+        padding: 12px 14px; border-radius: 10px; font-size: 13px;
+        background: var(--bg); border: 1px solid var(--border); color: var(--text-2);
+        margin-bottom: 16px; text-align: center;
+    }
 </style>
 
 <div class="container">
@@ -346,16 +381,24 @@
         <span class="breadcrumb-sep">›</span>
         <a href="{{ route('events.index') }}">Events</a>
         <span class="breadcrumb-sep">›</span>
+        <a href="{{ route('events.index', ['category' => $event->category]) }}">{{ category_label($event->category) }}</a>
+        <span class="breadcrumb-sep">›</span>
         <span>{{ Str::limit($event->title, 40) }}</span>
     </div>
 
     @php
-        $quota    = $event->available_quota ?? 0;
-        $total    = $event->quota ?? 0;
-        $pct      = $total > 0 ? round(($total - $quota) / $total * 100) : 100;
-        $qClass   = $quota === 0 ? 'full' : ($quota <= 10 ? 'low' : 'good');
-        $qLabel   = $quota === 0 ? 'Sold Out' : ($quota <= 10 ? "Only $quota tickets left!" : "$quota tickets available");
-        $eventDate = $event->event_date ? \Carbon\Carbon::parse($event->event_date) : null;
+        $types     = $event->ticketTypes;
+        $quota     = (int) $types->sum('available_quota');
+        $total     = (int) $types->sum('quota');
+        $pct       = $total > 0 ? round(($total - $quota) / $total * 100) : 100;
+        $qClass    = $quota === 0 ? 'full' : ($quota <= 10 ? 'low' : 'good');
+        $qLabel    = $quota === 0 ? 'Sold Out' : ($quota <= 10 ? "Only $quota tickets left!" : number_format($quota) . ' tickets available');
+        $eventDate = $event->event_date;
+        $closed    = $event->hasStarted();
+        $maxOrder  = config('sajilo.max_per_order');
+        $firstOpen = $types->firstWhere('available_quota', '>', 0);
+        $minPrice  = (int) $types->min('price');
+        $maxPrice  = (int) $types->max('price');
     @endphp
 
     <div class="detail-layout">
@@ -365,14 +408,22 @@
 
             <!-- Hero -->
             <div class="event-hero">
-                <div class="event-banner">
-                    🎪
-                    <span class="event-status-badge {{ $quota === 0 ? 'full' : ($quota <= 10 ? 'low' : 'available') }}">
-                        {{ $qLabel }}
+                <div class="event-banner" style="{{ $event->image ? 'padding:0;font-size:0;' : '' }}">
+                    @if($event->image)
+                        <img src="{{ asset('storage/' . $event->image) }}" alt="{{ $event->title }}"
+                             style="width:100%;height:100%;object-fit:cover;display:block;">
+                    @else
+                        {{ category_icon($event->category) }}
+                    @endif
+                    <span id="statusBadge" class="event-status-badge {{ $quota === 0 ? 'full' : ($quota <= 10 ? 'low' : 'available') }}">
+                        {{ $closed ? 'Event started' : $qLabel }}
                     </span>
                 </div>
 
                 <div class="event-hero-body">
+                    <a href="{{ route('events.index', ['category' => $event->category]) }}" class="event-cat-pill">
+                        {{ category_icon($event->category) }} {{ category_label($event->category) }}
+                    </a>
                     <h1 class="event-title-main">{{ $event->title }}</h1>
 
                     <div class="event-meta-grid">
@@ -381,7 +432,7 @@
                             <div class="meta-icon">📅</div>
                             <div>
                                 <div class="meta-label">Date & Time</div>
-                                <div class="meta-value">{{ $eventDate->format('d M Y, H:i') }}</div>
+                                <div class="meta-value">{{ $eventDate->format('D, d M Y · g:i A') }}</div>
                             </div>
                         </div>
                         @endif
@@ -397,8 +448,8 @@
                         <div class="meta-item">
                             <div class="meta-icon">🎟️</div>
                             <div>
-                                <div class="meta-label">Quota</div>
-                                <div class="meta-value">{{ number_format($event->quota) }} tickets</div>
+                                <div class="meta-label">Capacity</div>
+                                <div class="meta-value">{{ number_format($total) }} tickets</div>
                             </div>
                         </div>
 
@@ -407,11 +458,7 @@
                             <div>
                                 <div class="meta-label">Price</div>
                                 <div class="meta-value">
-                                    @if($event->price == 0)
-                                        FREE
-                                    @else
-                                        Rp {{ number_format($event->price, 0, ',', '.') }}
-                                    @endif
+                                    {{ money($minPrice) }}@if($maxPrice > $minPrice) – {{ money($maxPrice) }}@endif
                                 </div>
                             </div>
                         </div>
@@ -419,11 +466,11 @@
 
                     <!-- Quota bar -->
                     <div class="quota-info">
-                        <span class="quota-label">Ticket availability</span>
-                        <span class="quota-count">{{ $quota }} / {{ $total }} remaining</span>
+                        <span class="quota-label"><span class="live-dot"></span>Live ticket availability</span>
+                        <span class="quota-count"><span id="liveAvailable">{{ number_format($quota) }}</span> / {{ number_format($total) }} remaining</span>
                     </div>
                     <div class="quota-bar">
-                        <div class="quota-fill {{ $qClass }}" style="width: {{ 100 - $pct }}%"></div>
+                        <div id="quotaFill" class="quota-fill {{ $qClass }}" style="width: {{ 100 - $pct }}%"></div>
                     </div>
                 </div>
             </div>
@@ -448,41 +495,66 @@
             <div class="booking-card">
 
                 <div class="booking-header">
-                    @if($event->price == 0)
-                        <div class="price-display free">FREE</div>
-                        <div class="price-label">No payment required</div>
-                    @else
-                        <div class="price-display">Rp {{ number_format($event->price, 0, ',', '.') }}</div>
-                        <div class="price-label">per ticket</div>
-                    @endif
+                    <div class="price-display {{ $minPrice === 0 && $maxPrice === 0 ? 'free' : '' }}" id="priceDisplay">
+                        {{ money($firstOpen->price ?? $minPrice) }}
+                    </div>
+                    <div class="price-label" id="priceLabel">
+                        {{ $firstOpen ? $firstOpen->name . ' · per ticket' : 'per ticket' }}
+                    </div>
                 </div>
 
                 <div class="booking-body">
-                    @if($quota > 0)
+                    @if($closed)
+                        <div class="closed-note">This event has already started. Booking is closed.</div>
+                        <button class="book-now-btn" disabled>Booking Closed</button>
+                    @elseif($quota > 0)
 
                         @auth
                         <form action="{{ route('orders.store') }}" method="POST" id="bookingForm">
                             @csrf
                             <input type="hidden" name="event_id" value="{{ $event->id }}">
 
+                            <!-- Ticket type -->
+                            <label class="quantity-label">Ticket Type</label>
+                            <div class="type-list">
+                                @foreach($types as $type)
+                                @php $left = $type->available_quota; @endphp
+                                <label class="type-option {{ $left === 0 ? 'sold-out' : '' }} {{ $firstOpen && $firstOpen->id === $type->id ? 'selected' : '' }}"
+                                       data-type="{{ $type->id }}">
+                                    <input type="radio" name="ticket_type_id" value="{{ $type->id }}"
+                                           data-price="{{ $type->price }}" data-name="{{ $type->name }}" data-left="{{ $left }}"
+                                           {{ $firstOpen && $firstOpen->id === $type->id ? 'checked' : '' }}
+                                           {{ $left === 0 ? 'disabled' : '' }}>
+                                    <div class="type-main">
+                                        <div class="type-name">{{ $type->name }}</div>
+                                        <div class="type-left {{ $left === 0 ? 'none' : ($left <= 10 ? 'low' : '') }}" data-left-label>
+                                            {{ $left === 0 ? 'Sold out' : ($left <= 10 ? "Only $left left" : number_format($left) . ' left') }}
+                                        </div>
+                                    </div>
+                                    <div class="type-price {{ $type->price == 0 ? 'free' : '' }}">{{ money($type->price) }}</div>
+                                </label>
+                                @endforeach
+                            </div>
+                            @error('ticket_type_id')
+                                <div class="closed-note" style="color:#dc2626;">{{ $message }}</div>
+                            @enderror
+
                             <!-- Quantity -->
                             <div class="quantity-section">
-                                <label class="quantity-label">Number of Tickets</label>
+                                <label class="quantity-label" for="qtyInput">Number of Tickets</label>
                                 <div class="quantity-picker">
-                                    <button type="button" class="qty-btn" id="decreaseBtn" onclick="changeQty(-1)" disabled>−</button>
+                                    <button type="button" class="qty-btn" id="decreaseBtn" onclick="changeQty(-1)" disabled aria-label="Fewer tickets">−</button>
                                     <input type="number" name="quantity" id="qtyInput"
-                                           class="qty-input" value="1" min="1"
-                                           max="{{ min($quota, 10) }}" readonly>
-                                    <button type="button" class="qty-btn" id="increaseBtn" onclick="changeQty(1)">+</button>
+                                           class="qty-input" value="1" min="1" max="{{ $maxOrder }}" readonly>
+                                    <button type="button" class="qty-btn" id="increaseBtn" onclick="changeQty(1)" aria-label="More tickets">+</button>
                                 </div>
                             </div>
 
                             <!-- Summary -->
-                            @if($event->price > 0)
                             <div class="order-summary">
                                 <div class="summary-row">
                                     <span>Price per ticket</span>
-                                    <span>Rp {{ number_format($event->price, 0, ',', '.') }}</span>
+                                    <span id="summaryPrice">—</span>
                                 </div>
                                 <div class="summary-row">
                                     <span>Quantity</span>
@@ -490,27 +562,39 @@
                                 </div>
                                 <div class="summary-row">
                                     <span>Total</span>
-                                    <span id="summaryTotal">Rp {{ number_format($event->price, 0, ',', '.') }}</span>
+                                    <span id="summaryTotal">—</span>
                                 </div>
                             </div>
-                            @endif
 
                             <button type="submit" class="book-now-btn" id="bookBtn">
                                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                                    <path d="M5 13l4 4L19 7"/>
                                 </svg>
                                 Book Now
                             </button>
                         </form>
                         @else
-                        <!-- Guest: prompt login -->
+                        <!-- Guest: show prices, prompt login -->
+                        <div class="type-list">
+                            @foreach($types as $type)
+                            <div class="type-option {{ $type->available_quota === 0 ? 'sold-out' : '' }}" data-type="{{ $type->id }}" style="cursor:default;">
+                                <div class="type-main">
+                                    <div class="type-name">{{ $type->name }}</div>
+                                    <div class="type-left" data-left-label>
+                                        {{ $type->available_quota === 0 ? 'Sold out' : number_format($type->available_quota) . ' left' }}
+                                    </div>
+                                </div>
+                                <div class="type-price {{ $type->price == 0 ? 'free' : '' }}">{{ money($type->price) }}</div>
+                            </div>
+                            @endforeach
+                        </div>
                         <div class="login-prompt">
-                            <p>Login to book tickets for this event</p>
-                            <a href="{{ route('login') }}?redirect={{ urlencode(request()->url()) }}">
+                            <p>Log in to book tickets for this event</p>
+                            <a href="{{ route('login') }}">
                                 <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                     <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/>
                                 </svg>
-                                Login to Book
+                                Log in to Book
                             </a>
                         </div>
                         @endauth
@@ -524,21 +608,21 @@
                     <div class="trust-items">
                         <div class="trust-item">
                             <svg width="14" height="14" fill="none" stroke="#10b981" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
-                            Secure payment via Midtrans
+                            E-ticket with QR code right after payment
                         </div>
                         <div class="trust-item">
                             <svg width="14" height="14" fill="none" stroke="#10b981" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
-                            Instant ticket delivery
+                            Cancel or request a refund before the event starts
                         </div>
                         <div class="trust-item">
                             <svg width="14" height="14" fill="none" stroke="#10b981" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
-                            Ticket sent to your email
+                            Up to {{ $maxOrder }} tickets per order
                         </div>
                     </div>
                 </div>
@@ -549,24 +633,91 @@
 </div>
 
 <script>
-    const price    = {{ $event->price }};
-    const maxQty   = {{ min($quota, 10) }};
-    let   qty      = 1;
+    const CURRENCY   = @json(config('sajilo.currency'));
+    const MAX_ORDER  = {{ $maxOrder }};
+    const TOTAL      = {{ $total }};
+    const form       = document.getElementById('bookingForm');
+    let   qty        = 1;
 
-    function changeQty(delta) {
-        qty = Math.min(Math.max(1, qty + delta), maxQty);
+    const money = (n) => n === 0 ? 'FREE' : CURRENCY + ' ' + n.toLocaleString('en-IN');
+    const selected = () => form ? form.querySelector('input[name="ticket_type_id"]:checked') : null;
+
+    function maxQty() {
+        const input = selected();
+        return input ? Math.max(1, Math.min(MAX_ORDER, Number(input.dataset.left))) : 1;
+    }
+
+    function refresh() {
+        if (!form) return;
+        const input = selected();
+        const bookBtn = document.getElementById('bookBtn');
+
+        form.querySelectorAll('.type-option').forEach(el =>
+            el.classList.toggle('selected', !!input && el.dataset.type === input.value));
+
+        if (!input) { bookBtn.disabled = true; return; }
+
+        qty = Math.min(qty, maxQty());
+        const price = Number(input.dataset.price);
+
         document.getElementById('qtyInput').value = qty;
         document.getElementById('decreaseBtn').disabled = qty <= 1;
-        document.getElementById('increaseBtn').disabled = qty >= maxQty;
-
-        // Update summary
-        if (price > 0) {
-            document.getElementById('summaryQty').textContent = qty;
-            const total = price * qty;
-            document.getElementById('summaryTotal').textContent =
-                'Rp ' + total.toLocaleString('id-ID');
-        }
+        document.getElementById('increaseBtn').disabled = qty >= maxQty();
+        document.getElementById('summaryPrice').textContent = money(price);
+        document.getElementById('summaryQty').textContent = qty;
+        document.getElementById('summaryTotal').textContent = money(price * qty);
+        document.getElementById('priceDisplay').textContent = money(price);
+        document.getElementById('priceDisplay').classList.toggle('free', price === 0);
+        document.getElementById('priceLabel').textContent = input.dataset.name + ' · per ticket';
+        bookBtn.disabled = Number(input.dataset.left) < 1;
     }
+
+    function changeQty(delta) {
+        qty = Math.min(Math.max(1, qty + delta), maxQty());
+        refresh();
+    }
+
+    if (form) {
+        form.querySelectorAll('input[name="ticket_type_id"]').forEach(i => i.addEventListener('change', refresh));
+        refresh();
+    }
+
+    // ── Live availability (AJAX): refresh seat counts every 10 seconds ──
+    async function pollAvailability() {
+        try {
+            const res = await fetch(@json(route('events.availability', $event)), { headers: { 'Accept': 'application/json' } });
+            if (!res.ok) return;
+            const data = await res.json();
+
+            document.getElementById('liveAvailable').textContent = data.available.toLocaleString('en-IN');
+            const fill = document.getElementById('quotaFill');
+            fill.style.width = (TOTAL > 0 ? (data.available / TOTAL * 100) : 0) + '%';
+            fill.className = 'quota-fill ' + (data.available === 0 ? 'full' : (data.available <= 10 ? 'low' : 'good'));
+
+            data.types.forEach(t => {
+                const row = document.querySelector('.type-option[data-type="' + t.id + '"]');
+                if (!row) return;
+                const label = row.querySelector('[data-left-label]');
+                label.textContent = t.available === 0 ? 'Sold out'
+                    : (t.available <= 10 ? 'Only ' + t.available + ' left' : t.available.toLocaleString('en-IN') + ' left');
+                label.classList.toggle('none', t.available === 0);
+                label.classList.toggle('low', t.available > 0 && t.available <= 10);
+                row.classList.toggle('sold-out', t.available === 0);
+
+                const input = row.querySelector('input');
+                if (input) {
+                    input.dataset.left = t.available;
+                    input.disabled = t.available === 0;
+                    if (input.disabled && input.checked) input.checked = false;
+                }
+            });
+            refresh();
+        } catch (e) { /* keep showing the last known numbers */ }
+    }
+
+    @unless($closed)
+    setInterval(pollAvailability, 10000);
+    @endunless
 </script>
 
 @endsection

@@ -15,7 +15,7 @@ class VerifyEmailController extends Controller
     public function __invoke(EmailVerificationRequest $request): RedirectResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->route('login')->with('status', 'Email sudah terverifikasi. Silakan login.');
+            return redirect()->route('login')->with('status', 'Your email is already verified. Please log in.');
         }
 
         if ($request->user()->markEmailAsVerified()) {
@@ -27,6 +27,6 @@ class VerifyEmailController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('status', 'Email berhasil diverifikasi! Silakan login.');
+        return redirect()->route('login')->with('status', 'Email verified! Please log in.');
     }
 }

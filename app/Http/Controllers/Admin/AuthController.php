@@ -30,18 +30,23 @@ class AuthController extends Controller
         if (Auth::guard('admin')->attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
-            if (Auth::guard('admin')->user()->role !== 'admin') {
+            $user = Auth::guard('admin')->user();
+
+            if ($user->role !== 'admin' || $user->is_active === false) {
                 Auth::guard('admin')->logout();
+
                 return back()->withErrors([
-                    'email' => 'Akun ini tidak memiliki akses admin.',
-                ]);
+                    'email' => $user->is_active === false
+                        ? 'This account has been blocked.'
+                        : 'This account does not have admin access.',
+                ])->onlyInput('email');
             }
 
             return redirect()->route('admin.dashboard');
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password salah.',
+            'email' => 'The email or password is incorrect.',
         ])->onlyInput('email');
     }
 

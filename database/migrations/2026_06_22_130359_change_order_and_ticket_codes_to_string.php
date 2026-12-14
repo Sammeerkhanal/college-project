@@ -12,6 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
+            $table->dropUnique(['order_code']);
+            $table->dropIndex(['order_code']);
             $table->dropColumn('order_code');
         });
 
@@ -20,6 +22,8 @@ return new class extends Migration
         });
 
         Schema::table('tickets', function (Blueprint $table) {
+            $table->dropUnique(['ticket_code']);
+            $table->dropIndex(['ticket_code']);
             $table->dropColumn('ticket_code');
         });
 
@@ -34,19 +38,23 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('orders', function (Blueprint $table) {
+            $table->dropUnique(['order_code']);
             $table->dropColumn('order_code');
         });
 
         Schema::table('orders', function (Blueprint $table) {
             $table->uuid('order_code')->unique()->after('id');
+            $table->index('order_code');
         });
 
         Schema::table('tickets', function (Blueprint $table) {
+            $table->dropUnique(['ticket_code']);
             $table->dropColumn('ticket_code');
         });
 
         Schema::table('tickets', function (Blueprint $table) {
             $table->uuid('ticket_code')->unique()->after('id');
+            $table->index('ticket_code');
         });
     }
 };

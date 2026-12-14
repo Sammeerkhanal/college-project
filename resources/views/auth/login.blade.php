@@ -6,22 +6,22 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Login — BookTix</title>
+    <title>Log In — Sajilo Ticketing Sewa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg:      #fafaf9;
+            --bg:      #f7faff;
             --surface: #ffffff;
-            --border:  #e8e5e0;
-            --text:    #1a1814;
-            --text-2:  #4a4540;
-            --text-3:  #9a9490;
-            --accent:  #6366f1;
-            --accent-dark: #4f46e5;
-            --accent-soft: rgba(99,102,241,0.08);
+            --border:  #e2e8f0;
+            --text:    #0f172a;
+            --text-2:  #475569;
+            --text-3:  #94a3b8;
+            --accent:  #2563eb;
+            --accent-dark: #1d4ed8;
+            --accent-soft: rgba(37,99,235,0.08);
         }
 
         body {
@@ -40,7 +40,7 @@
             position: fixed;
             top: -200px; right: -200px;
             width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -49,7 +49,7 @@
             position: fixed;
             bottom: -200px; left: -200px;
             width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(99,102,241,0.05) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(37,99,235,0.05) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -78,14 +78,14 @@
 
         .brand-mark {
             width: 36px; height: 36px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            background: #2563eb;
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-size: 18px;
         }
 
         .brand-name {
-            font-family: 'Fraunces', serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 20px; font-weight: 700;
             color: var(--text);
         }
@@ -94,7 +94,7 @@
 
         /* Heading */
         .heading {
-            font-family: 'Fraunces', serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 26px; font-weight: 700;
             color: var(--text);
             letter-spacing: -0.5px;
@@ -134,7 +134,7 @@
 
         input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
             background: white;
         }
 
@@ -205,14 +205,14 @@
             font-family: 'DM Sans', sans-serif;
             cursor: pointer;
             transition: all 0.2s;
-            box-shadow: 0 3px 12px rgba(99,102,241,0.35);
+            box-shadow: 0 3px 12px rgba(37,99,235,0.35);
             display: flex; align-items: center; justify-content: center; gap: 8px;
         }
 
         .btn-submit:hover {
             background: var(--accent-dark);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.4);
         }
 
         .btn-submit:active { transform: translateY(0); }
@@ -269,11 +269,11 @@
     <!-- Brand -->
     <a href="{{ url('/') }}" class="brand">
         <div class="brand-mark">🎟️</div>
-        <div class="brand-name">Book<span>Tix</span></div>
+        <div class="brand-name">Sajilo<span>Ticketing</span></div>
     </a>
 
-    <div class="heading">Selamat datang!</div>
-    <div class="subheading">Masuk untuk mulai pesan tiket event favoritmu</div>
+    <div class="heading">Welcome back!</div>
+    <div class="subheading">Log in to book tickets for your favourite events</div>
 
     <!-- Error -->
     @if($errors->any())
@@ -296,7 +296,7 @@
             <label for="email">Email</label>
             <input type="email" id="email" name="email"
                    value="{{ old('email') }}"
-                   placeholder="kamu@email.com"
+                   placeholder="you@example.com"
                    autofocus required>
         </div>
 
@@ -319,10 +319,10 @@
         <div class="form-row">
             <label class="remember">
                 <input type="checkbox" name="remember">
-                Ingat saya
+                Remember me
             </label>
             @if(Route::has('password.request'))
-            <a href="{{ route('password.request') }}" class="forgot-link">Lupa password?</a>
+            <a href="{{ route('password.request') }}" class="forgot-link">Forgot password?</a>
             @endif
         </div>
 
@@ -330,21 +330,21 @@
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/>
             </svg>
-            Masuk
+            Log In
         </button>
     </form>
 
-    <div class="divider"><span>atau</span></div>
+    <div class="divider"><span>or</span></div>
 
     <div class="register-link">
-        Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a>
+        New here? <a href="{{ route('register') }}">Create an account</a>
     </div>
 
     <a href="{{ url('/') }}" class="back-home">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M19 12H5M12 5l-7 7 7 7"/>
         </svg>
-        Kembali ke beranda
+        Back to home
     </a>
 </div>
 

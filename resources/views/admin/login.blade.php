@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login — EventHub Admin</title>
+    <title>Admin Login — Sajilo Ticketing Sewa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'DM Sans', sans-serif;
-            background: #0f1117;
+            background: #ffffff;
             min-height: 100vh;
             display: flex;
             overflow: hidden;
@@ -21,7 +21,7 @@
         /* ── LEFT PANEL ── */
         .left-panel {
             width: 52%;
-            background: #0f1117;
+            background: linear-gradient(160deg, #1d4ed8, #2563eb 55%, #3b82f6);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -41,19 +41,19 @@
 
         .blob-1 {
             width: 400px; height: 400px;
-            background: rgba(99,102,241,0.18);
+            background: rgba(255,255,255,0.10);
             top: -100px; left: -100px;
         }
 
         .blob-2 {
             width: 300px; height: 300px;
-            background: rgba(139,92,246,0.12);
+            background: rgba(255,255,255,0.08);
             bottom: -60px; right: 60px;
         }
 
         .blob-3 {
             width: 200px; height: 200px;
-            background: rgba(6,182,212,0.08);
+            background: rgba(255,255,255,0.06);
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
         }
@@ -85,24 +85,24 @@
 
         .brand-icon {
             width: 40px; height: 40px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            background: rgba(255,255,255,0.18);
             border-radius: 12px;
             display: flex; align-items: center; justify-content: center;
             font-size: 18px;
-            box-shadow: 0 0 24px rgba(99,102,241,0.45);
+            box-shadow: 0 0 24px rgba(37,99,235,0.45);
         }
 
         .brand-name {
-            font-family: 'Syne', sans-serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 22px;
             font-weight: 700;
             color: #ffffff;
         }
 
-        .brand-name span { color: #818cf8; }
+        .brand-name span { color: #bfdbfe; }
 
         .left-headline {
-            font-family: 'Syne', sans-serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 40px;
             font-weight: 800;
             color: #ffffff;
@@ -113,7 +113,7 @@
 
         .left-headline em {
             font-style: normal;
-            background: linear-gradient(135deg, #818cf8, #c084fc);
+            background: linear-gradient(135deg, #bfdbfe, #ffffff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -121,7 +121,7 @@
 
         .left-desc {
             font-size: 15px;
-            color: #6b7280;
+            color: #dbeafe;
             line-height: 1.7;
             margin-bottom: 48px;
         }
@@ -142,8 +142,8 @@
         .feature-dot {
             width: 28px; height: 28px;
             border-radius: 8px;
-            background: rgba(99,102,241,0.15);
-            border: 1px solid rgba(99,102,241,0.25);
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.28);
             display: flex; align-items: center; justify-content: center;
             font-size: 13px;
             flex-shrink: 0;
@@ -151,7 +151,7 @@
 
         .feature-text {
             font-size: 13px;
-            color: #9ca3af;
+            color: #eff6ff;
         }
 
         /* ── RIGHT PANEL ── */
@@ -185,7 +185,7 @@
         }
 
         .login-title {
-            font-family: 'Syne', sans-serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 26px;
             font-weight: 700;
             color: #111827;
@@ -227,8 +227,8 @@
 
         .form-input:focus {
             background: white;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
         }
 
         .form-input.is-invalid {
@@ -281,26 +281,26 @@
 
         .remember-label input[type="checkbox"] {
             width: 15px; height: 15px;
-            accent-color: #6366f1;
+            accent-color: #2563eb;
             cursor: pointer;
             border-radius: 4px;
         }
 
         .forgot-link {
             font-size: 13px;
-            color: #6366f1;
+            color: #2563eb;
             text-decoration: none;
             font-weight: 500;
             transition: color 0.15s;
         }
 
-        .forgot-link:hover { color: #4f46e5; }
+        .forgot-link:hover { color: #1d4ed8; }
 
         /* submit button */
         .submit-btn {
             width: 100%;
             display: flex; align-items: center; justify-content: center; gap: 8px;
-            background: #6366f1;
+            background: #2563eb;
             color: white;
             padding: 12px 20px;
             border-radius: 10px;
@@ -310,13 +310,13 @@
             border: none;
             cursor: pointer;
             transition: all 0.2s;
-            box-shadow: 0 2px 10px rgba(99,102,241,0.35);
+            box-shadow: 0 2px 10px rgba(37,99,235,0.35);
             letter-spacing: 0.1px;
         }
 
         .submit-btn:hover {
-            background: #4f46e5;
-            box-shadow: 0 4px 20px rgba(99,102,241,0.45);
+            background: #1d4ed8;
+            box-shadow: 0 4px 20px rgba(37,99,235,0.45);
             transform: translateY(-1px);
         }
 
@@ -391,7 +391,7 @@
         <div class="left-content">
             <div class="brand">
                 <div class="brand-icon">🎪</div>
-                <div class="brand-name">Book<span>Tix</span></div>
+                <div class="brand-name">Sajilo<span>Ticketing</span></div>
             </div>
 
             <h1 class="left-headline">
@@ -409,11 +409,11 @@
                 </div>
                 <div class="feature-item">
                     <div class="feature-dot">🎟️</div>
-                    <span class="feature-text">Track registrations in real-time</span>
+                    <span class="feature-text">Track ticket sales and refunds</span>
                 </div>
                 <div class="feature-item">
                     <div class="feature-dot">📊</div>
-                    <span class="feature-text">Monitor quota and availability live</span>
+                    <span class="feature-text">Sales reports and user management</span>
                 </div>
             </div>
         </div>
@@ -504,7 +504,7 @@
             </form>
 
             <div class="login-footer">
-                Protected area · BookTix Admin Panel
+                Protected area · Sajilo Ticketing Sewa Admin
             </div>
 
         </div>

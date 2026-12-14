@@ -3,47 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'BookTix') — Find & Book Events</title>
-    <meta name="description" content="@yield('meta_description', 'Discover and book tickets for amazing events near you.')">
+    <title>@yield('title', 'Sajilo Ticketing Sewa') — Book Event Tickets in Nepal</title>
+    <meta name="description" content="@yield('meta_description', 'Sajilo Ticketing Sewa: book tickets for concerts, festivals, movies, sports, exhibitions, parties and kids events across Nepal.')">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- Pages built with Bootstrap push its stylesheet here, before the site styles. --}}
+    @stack('framework')
 
     <style>
         /* ── CSS VARIABLES ── */
         :root {
-            --bg:          #fafaf9;
-            --bg-2:        #f5f5f3;
+            --bg:          #f7faff;
+            --bg-2:        #eef4fc;
             --surface:     #ffffff;
-            --border:      #e7e5e4;
-            --border-2:    #d6d3d1;
-            --text:        #1c1917;
-            --text-2:      #57534e;
-            --text-3:      #a8a29e;
-            --accent:      #6366f1;
-            --accent-dark: #4f46e5;
-            --accent-soft: #eef2ff;
-            --nav-bg:      rgba(250,250,249,0.85);
-            --shadow:      0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-            --shadow-md:   0 4px 20px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+            --border:      #e2e8f0;
+            --border-2:    #cbd5e1;
+            --text:        #0f172a;
+            --text-2:      #475569;
+            --text-3:      #94a3b8;
+            --accent:      #2563eb;
+            --accent-dark: #1d4ed8;
+            --accent-soft: #eff6ff;
+            --nav-bg:      rgba(255,255,255,0.92);
+            --shadow:      0 1px 2px rgba(15,23,42,0.06);
+            --shadow-md:   0 4px 16px rgba(15,23,42,0.08);
             --radius:      12px;
         }
 
         [data-theme="dark"] {
-            --bg:          #0f0f0e;
-            --bg-2:        #1a1916;
-            --surface:     #1c1917;
-            --border:      #292524;
-            --border-2:    #3d3935;
-            --text:        #fafaf9;
-            --text-2:      #a8a29e;
-            --text-3:      #57534e;
-            --accent:      #818cf8;
-            --accent-dark: #6366f1;
-            --accent-soft: #1e1b4b;
-            --nav-bg:      rgba(15,15,14,0.85);
+            --bg:          #0b1220;
+            --bg-2:        #111a2e;
+            --surface:     #0f172a;
+            --border:      #1e293b;
+            --border-2:    #334155;
+            --text:        #f1f5f9;
+            --text-2:      #94a3b8;
+            --text-3:      #64748b;
+            --accent:      #60a5fa;
+            --accent-dark: #3b82f6;
+            --accent-soft: #172554;
+            --nav-bg:      rgba(11,18,32,0.9);
             --shadow:      0 1px 3px rgba(0,0,0,0.3);
             --shadow-md:   0 4px 20px rgba(0,0,0,0.4);
         }
@@ -95,15 +97,15 @@
 
         .brand-mark {
             width: 34px; height: 34px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            background: #2563eb;
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-size: 17px;
-            box-shadow: 0 2px 8px rgba(99,102,241,0.35);
+            
         }
 
         .brand-text {
-            font-family: 'Fraunces', serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 20px;
             font-weight: 700;
             color: var(--text);
@@ -199,12 +201,12 @@
             cursor: pointer;
             font-family: 'DM Sans', sans-serif;
             transition: all 0.2s;
-            box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+            box-shadow: 0 2px 8px rgba(37,99,235,0.3);
         }
 
         .btn-accent:hover {
             background: var(--accent-dark);
-            box-shadow: 0 4px 14px rgba(99,102,241,0.4);
+            box-shadow: 0 4px 14px rgba(37,99,235,0.4);
             transform: translateY(-1px);
         }
 
@@ -232,9 +234,9 @@
         .user-avatar {
             width: 28px; height: 28px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Fraunces', serif;
+            font-family: 'DM Sans', sans-serif;
             font-size: 11px;
             font-weight: 700;
             color: white;
@@ -390,6 +392,11 @@
             color: var(--text-2);
         }
 
+        /* Keep the site chrome intact on pages that also load Bootstrap. */
+        .navbar { display: block; padding: 0; }
+        .dropdown-divider { border-top: 0; opacity: 1; overflow: visible; }
+        .dropdown-item { white-space: normal; }
+
         @media (max-width: 768px) {
             .nav-links { display: none; }
             .mobile-menu-btn { display: flex; }
@@ -405,7 +412,7 @@
             <!-- Brand -->
             <a href="{{ url('/') }}" class="nav-brand">
                 <div class="brand-mark">🎟️</div>
-                <div class="brand-text">Book<span>Tix</span></div>
+                <div class="brand-text">Sajilo<span>Ticketing</span></div>
             </a>
 
             <!-- Nav Links -->
@@ -529,11 +536,11 @@
         <div class="footer-inner">
             <a href="{{ url('/') }}" class="footer-brand">
                 <div class="brand-mark" style="width:28px;height:28px;font-size:14px;">🎟️</div>
-                <span style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--text);">
-                    Book<span style="color:var(--accent);">Tix</span>
+                <span style="font-family:'DM Sans', sans-serif;font-size:16px;font-weight:700;color:var(--text);">
+                    Sajilo<span style="color:var(--accent);">Ticketing</span> Sewa
                 </span>
             </a>
-            <span class="footer-copy">© {{ date('Y') }} BookTix. All rights reserved.</span>
+            <span class="footer-copy">© {{ date('Y') }} Sajilo Ticketing Sewa. All rights reserved.</span>
             <div class="footer-links">
                 <a href="#" class="footer-link">About</a>
                 <a href="#" class="footer-link">Privacy</a>
@@ -544,14 +551,16 @@
 
     <script>
         // ── THEME ──
-        const savedTheme = localStorage.getItem('theme') ||
-            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        // Light (white and blue) is the default; the toggle switches to dark.
+        const savedTheme = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('data-bs-theme', savedTheme);
 
         function toggleTheme() {
             const current = document.documentElement.getAttribute('data-theme');
             const next = current === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', next);
+            document.documentElement.setAttribute('data-bs-theme', next);
             localStorage.setItem('theme', next);
         }
 

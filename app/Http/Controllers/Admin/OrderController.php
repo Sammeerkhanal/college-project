@@ -4,39 +4,41 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Models\Ticket;
+use App\Services\OrderService;
+use DomainException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Order::with(['user', 'items.event', 'payment'])
-            ->latest();
+        $query = Order::with(['user', 'items.event', 'items.ticketType', 'payment'])->latest();
 
-        // Filter by status
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        // Search by user name or email
         if ($request->filled('search')) {
-            $query->whereHas('user', function ($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%');
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('order_code', 'like', "%$search%")
+                  ->orWhereHas('user', function ($u) use ($search) {
+                      $u->where('name', 'like', "%$search%")
+                        ->orWhere('email', 'like', "%$search%");
+                  });
             });
         }
 
         $orders = $query->paginate(15)->withQueryString();
 
         $stats = [
-            'total'   => Order::count(),
-            'pending' => Order::where('status', 'pending')->count(),
-            'paid'    => Order::where('status', 'paid')->count(),
+            'total'     => Order::count(),
+            'pending'   => Order::where('status', 'pending')->count(),
+            'paid'      => Order::where('status', 'paid')->count(),
             'cancelled' => Order::where('status', 'cancelled')->count(),
-            'revenue' => Order::where('status', 'paid')->sum('total_price'),
+            'refunds'   => Order::where('status', 'refund_requested')->count(),
+            'refunded'  => Order::where('status', 'refunded')->count(),
+            'revenue'   => Order::whereIn('status', ['paid', 'refund_requested'])->sum('total_price'),
         ];
 
         return view('admin.orders.index', compact('orders', 'stats'));
@@ -44,58 +46,33 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
-        $order->load(['user', 'items.event', 'payment', 'tickets.event']);
+        $order->load(['user', 'items.event', 'items.ticketType', 'payment', 'tickets.event', 'tickets.ticketType']);
 
         return view('admin.orders.show', compact('order'));
     }
 
-    public function updateStatus(Request $request, Order $order)
+    /**
+     * Move an order to a new status: confirm payment, cancel, refund,
+     * or reject a refund request (back to paid).
+     */
+    public function updateStatus(Request $request, Order $order, OrderService $orders)
     {
-        $request->validate([
-            'status' => 'required|in:pending,paid,cancelled',
+        $data = $request->validate([
+            'action' => 'required|in:mark_paid,cancel,refund,reject_refund',
+            'note'   => 'nullable|string|max:500',
         ]);
 
-        $newStatus      = $request->status;
-        $previousStatus = $order->status;
-
-        // Tidak ada perubahan, skip
-        if ($previousStatus === $newStatus) {
-            return back()->with('success', 'Status order tidak berubah.');
+        try {
+            $message = match ($data['action']) {
+                'mark_paid'     => tap('Order marked as paid and tickets issued.', fn () => $orders->markPaid($order, 'manual')),
+                'cancel'        => tap('Order cancelled and seats released.', fn () => $orders->cancel($order)),
+                'refund'        => tap('Order refunded. Tickets are void and seats are back on sale.', fn () => $orders->refund($order, $data['note'] ?? null)),
+                'reject_refund' => tap('Refund request rejected. The order stays paid.', fn () => $orders->rejectRefund($order, $data['note'] ?? null)),
+            };
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
         }
 
-        DB::transaction(function () use ($order, $newStatus, $previousStatus) {
-            $order->update(['status' => $newStatus]);
-
-            // Restore quota jika di-cancel (dan sebelumnya bukan cancelled)
-            if ($newStatus === 'cancelled' && $previousStatus !== 'cancelled') {
-                foreach ($order->items as $item) {
-                    if ($item->event) {
-                        $item->event->increment('available_quota', $item->quantity);
-                    }
-                }
-            }
-
-            // Generate tiket jika admin set ke paid dan belum ada tiket
-            if ($newStatus === 'paid' && $order->tickets()->count() === 0) {
-                $order->load('items.event');
-                foreach ($order->items as $item) {
-                    for ($i = 0; $i < $item->quantity; $i++) {
-                        do {
-                            $code = 'BTX-' . $item->event_id . '-' . strtoupper(Str::random(8));
-                        } while (Ticket::where('ticket_code', $code)->exists());
-
-                        Ticket::create([
-                            'order_id'    => $order->id,
-                            'event_id'    => $item->event_id,
-                            'user_id'     => $order->user_id,
-                            'ticket_code' => $code,
-                            'status'      => 'unused',
-                        ]);
-                    }
-                }
-            }
-        });
-
-        return back()->with('success', 'Status order berhasil diperbarui.');
+        return back()->with('success', $message);
     }
 }

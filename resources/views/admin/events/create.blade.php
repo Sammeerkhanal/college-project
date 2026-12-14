@@ -31,7 +31,7 @@
     }
 
     .form-page-title {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px;
         font-weight: 700;
         color: #111827;
@@ -69,13 +69,13 @@
     .form-card-icon {
         width: 32px; height: 32px;
         border-radius: 8px;
-        background: #eef2ff;
+        background: #eff6ff;
         display: flex; align-items: center; justify-content: center;
         font-size: 15px;
     }
 
     .form-card-title {
-        font-family: 'Syne', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 14px;
         font-weight: 600;
         color: #111827;
@@ -129,8 +129,8 @@
 
     .input:focus, .textarea:focus {
         background: white;
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
     }
 
     .input.is-invalid, .textarea.is-invalid {
@@ -155,8 +155,8 @@
     }
 
     .input-prefix:focus-within {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
         background: white;
     }
 
@@ -210,7 +210,7 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        background: #6366f1;
+        background: #2563eb;
         color: white;
         padding: 12px 20px;
         border-radius: 10px;
@@ -220,12 +220,12 @@
         cursor: pointer;
         font-family: 'DM Sans', sans-serif;
         transition: all 0.2s;
-        box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+        box-shadow: 0 2px 8px rgba(37,99,235,0.3);
     }
 
     .submit-btn:hover {
-        background: #4f46e5;
-        box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+        background: #1d4ed8;
+        box-shadow: 0 4px 16px rgba(37,99,235,0.4);
         transform: translateY(-1px);
     }
 
@@ -266,7 +266,7 @@
     .tip-title {
         font-size: 12px;
         font-weight: 600;
-        color: #6366f1;
+        color: #2563eb;
         margin-bottom: 8px;
         display: flex;
         align-items: center;
@@ -283,7 +283,7 @@
 
     .tip-list li::before {
         content: '→ ';
-        color: #6366f1;
+        color: #2563eb;
     }
 
     /* Validation errors */
@@ -345,14 +345,27 @@
                     <input id="title" type="text" name="title"
                            class="input {{ $errors->has('title') ? 'is-invalid' : '' }}"
                            value="{{ old('title') }}"
-                           placeholder="e.g. Tech Summit 2025">
+                           placeholder="e.g. Kathmandu Music Festival">
                     @error('title')
                         <span class="field-error">⚠ {{ $message }}</span>
                     @enderror
                 </div>
 
                 <div class="field">
-                    <label for="description">Description</label>
+                    <label for="category">Category <span class="required">*</span></label>
+                    <select id="category" name="category" class="input {{ $errors->has('category') ? 'is-invalid' : '' }}" required>
+                        <option value="" disabled @selected(! old('category'))>Choose a category</option>
+                        @foreach(config('sajilo.categories') as $key => $category)
+                            <option value="{{ $key }}" @selected(old('category') === $key)>{{ $category['icon'] }} {{ $category['label'] }}</option>
+                        @endforeach
+                    </select>
+                    @error('category')
+                        <span class="field-error">⚠ {{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="field">
+                    <label for="description">Description <span class="required">*</span></label>
                     <textarea id="description" name="description"
                               class="textarea {{ $errors->has('description') ? 'is-invalid' : '' }}"
                               placeholder="Describe your event...">{{ old('description') }}</textarea>
@@ -376,7 +389,7 @@
                     <input id="location" type="text" name="location"
                            class="input {{ $errors->has('location') ? 'is-invalid' : '' }}"
                            value="{{ old('location') }}"
-                           placeholder="e.g. Jakarta Convention Center">
+                           placeholder="e.g. Bhrikutimandap, Kathmandu">
                     @error('location')
                         <span class="field-error">⚠ {{ $message }}</span>
                     @enderror
@@ -392,37 +405,11 @@
                     @enderror
                 </div>
 
-                <div class="field-row">
-                    <div class="field">
-                        <label for="price">Price <span class="required">*</span></label>
-                        <div class="input-prefix">
-                            <span class="prefix-label">Rp</span>
-                            <input id="price" type="number" name="price"
-                                   class="prefix-input"
-                                   value="{{ old('price') }}"
-                                   placeholder="0"
-                                   min="0">
-                        </div>
-                        @error('price')
-                            <span class="field-error">⚠ {{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div class="field">
-                        <label for="quota">Max Attendees <span class="required">*</span></label>
-                        <input id="quota" type="number" name="quota"
-                               class="input {{ $errors->has('quota') ? 'is-invalid' : '' }}"
-                               value="{{ old('quota') }}"
-                               placeholder="100"
-                               min="1">
-                        @error('quota')
-                            <span class="field-error">⚠ {{ $message }}</span>
-                        @enderror
-                    </div>
-                </div>
             </div>
         </div>
-        
+
+        @include('admin.events._ticket_types', ['rows' => []])
+
         <!-- Image Upload -->
         <div class="form-card">
             <div class="form-card-header">
@@ -438,8 +425,8 @@
                         </div>
                         <div id="uploadPrompt">
                             <div style="font-size:32px;margin-bottom:8px;">📸</div>
-                            <div style="font-size:14px;font-weight:500;color:#374151;">Klik untuk upload gambar</div>
-                            <div style="font-size:12px;color:#9ca3af;margin-top:4px;">PNG, JPG, WEBP — Maks. 2MB</div>
+                            <div style="font-size:14px;font-weight:500;color:#374151;">Click to upload an image</div>
+                            <div style="font-size:12px;color:#9ca3af;margin-top:4px;">PNG, JPG, WEBP — max 2 MB</div>
                         </div>
                         <input id="image" type="file" name="image" accept="image/*" style="display:none;" onchange="previewImage(this)">
                     </div>
@@ -479,8 +466,8 @@
                     <div class="tip-title">💡 Tips</div>
                     <ul class="tip-list">
                         <li>Use a clear, descriptive title</li>
-                        <li>Set quota to limit registrations</li>
-                        <li>Enter 0 for a free event</li>
+                        <li>Add one ticket type per price level</li>
+                        <li>Enter 0 as the price for a free ticket</li>
                         <li>Double-check the date & time</li>
                     </ul>
                 </div>
@@ -502,7 +489,7 @@ function previewImage(input) {
             document.getElementById('uploadPrompt').style.display = 'none';
         };
         reader.readAsDataURL(input.files[0]);
-        document.getElementById('dropZone').style.borderColor = '#6366f1';
+        document.getElementById('dropZone').style.borderColor = '#2563eb';
     }
 }
 </script>
